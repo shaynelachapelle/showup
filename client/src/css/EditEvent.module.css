@@ -265,3 +265,23 @@
 .moneyInput input {
     padding-left: 28px;
 }
+
+@media (max-width: 600px) {
+  .twoColRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .clearBtn,
+  .submitBtn {
+    width: auto;
+    height: auto;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 12px;
+    font-size: 0.8rem;
+  }
+}

@@ -106,7 +106,28 @@ function EditEvent() {
     };
 
     function handleRevert() {
+        // confirm window
+        const confirmed = window.confirm(
+            "Do you want to revert the changes made to this event?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
         setFormData({ ...originalForm });
+    }
+
+    function handleExit() {
+        // confirm window
+        const confirmed = window.confirm(
+            "Exiting the page will discard all changes."
+        );
+
+        if (!confirmed) {
+            return;
+        }
+        navigate(`/events/${id}`)
     }
 
     // GET event and org admins
@@ -190,7 +211,7 @@ function EditEvent() {
             <button
                 type="button"
                 className={styles.cancelBtn}
-                onClick={() => navigate(`/events/${id}`)}
+                onClick={handleExit}
             >
                 ✖
             </button>
@@ -253,6 +274,37 @@ function EditEvent() {
                               />
                         </div>
                     </div>
+
+                    {/* Optional event end date and time */}
+                    <div className={styles.twoColRow}>
+                        <div className={styles.fieldGroup}>
+                        <label htmlFor="endDate" className={styles.label}>
+                            End Date <span className={styles.optionalTag}>(Optional)</span>
+                        </label>
+                        <input
+                            id="endDate"
+                            name="endDate"
+                            type="date"
+                            value={formData.endDate}
+                            onChange={handleChange}
+                            className={styles.input}
+                        />
+                        </div>
+
+                        <div className={styles.fieldGroup}>
+                        <label htmlFor="endTime" className={styles.label}>
+                            End Time <span className={styles.optionalTag}>(Optional)</span>
+                        </label>
+                        <input
+                            id="endTime"
+                            name="endTime"
+                            type="time"
+                            value={formData.endTime}
+                            onChange={handleChange}
+                            className={styles.input}
+                        />
+                        </div>
+                    </div>
             
                     <div className={styles.fieldGroup}>
                         <label htmlFor="location" className={styles.label}>Location</label>
@@ -285,7 +337,7 @@ function EditEvent() {
                                     type="number"
                                     min="0"
                                     step="0.01"
-                                    placeholder="ex. 15.50"
+                                    placeholder="0"
                                     required
                                     value={formData.cost}
                                     onChange={handleChange}
@@ -295,15 +347,19 @@ function EditEvent() {
                         </div>
             
                         <div className={styles.fieldGroup}>
-                              <label htmlFor="capacity" className={styles.label}>
-                                Capacity <span className={styles.optionalTag}>(Optional: Defaults to unlimited)</span>
+                              <label 
+                                htmlFor="capacity" 
+                                className={styles.label}
+                            >
+                                Capacity <span className={styles.optionalTag}>(Optional)</span>
                             </label>
                               <input
                                 id="capacity"
                                 name="capacity"
                                 type="number"
                                 min="1"
-                                placeholder="ex. 20"
+                                placeholder="Unlimited"
+                                title="if left empty, defaults to unlimited"
                                 value={formData.capacity}
                                 onChange={handleChange}
                                 className={styles.input}

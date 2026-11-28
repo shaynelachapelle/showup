@@ -69,3 +69,11 @@
     background-color: #6a6a6a;
     border: none;
 }
+
+@media (max-width: 500px) {
+    .page {
+        width: 80px;
+        height: 35px;
+        font-size: 13px;
+    }
+}

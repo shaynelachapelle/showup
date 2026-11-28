@@ -1,7 +1,7 @@
 // Author: Grace Yuzwin
 
 // router imports
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams, Navigate, useNavigate } from "react-router-dom";
 
 // css styling
 import styles from "../css/CategorizedEvents.module.css"
@@ -17,6 +17,8 @@ import {api} from "../api/client"
 function CategorizedEvents() {
     // get the requested category
     const { category } = useParams();
+
+    const navigate = useNavigate();
 
     // tranform into passable parameter
     const formatted = category.replace(/\+/g, " ")
@@ -38,6 +40,15 @@ function CategorizedEvents() {
     if (!validCategories.includes(formatted)) {
         return <Navigate to="/explore" replace/>
     }
+
+    // back button handler
+    const handleBack = () => {
+        if (window.history.length > 1) {
+            navigate(-1);
+        } else {
+            navigate("/explore");
+        }
+    };
 
     // GET and pagnation
     const [events, setEvents] = useState([]);
@@ -75,7 +86,12 @@ function CategorizedEvents() {
         return(
             
             <div className={styles.page}>
-                <Link to="/explore" className={styles.link}>← explore</Link>
+                <button
+                    className={styles.back}
+                    onClick={handleBack}
+                >
+                    ← back
+                </button>
 
                 <div className={styles.heading}>{formatted}</div>
                 <div className={styles.noEvents}>Sorry, there are no upcoming events in this category</div>
@@ -90,7 +106,12 @@ function CategorizedEvents() {
             {/* headings and grid */}
             <div className={styles.content}>
                 {/* link to go back */}
-                <Link to="/explore" className={styles.link}>← explore</Link>
+                <button
+                    className={styles.back}
+                    onClick={handleBack}
+                >
+                    ← back
+                </button>
 
                 {/* headings */}
                 <div className={styles.subheading}>Here you can find all events related to:</div>
@@ -114,6 +135,8 @@ function CategorizedEvents() {
                     />
                     ))}
                 </div>
+
+                
             </div>
             {/* PAGES */}
             <div className={styles.pagination}>

@@ -68,3 +68,13 @@
     margin-left: auto;
     margin-right: 10px;
 }
+
+@media (max-width: 500px) {
+    .cardTitle {
+        font-size: 15px;
+    }
+
+    .cardSubtitle, .cardSubtitleOrg {
+        font-size: 12px;
+    }
+}
