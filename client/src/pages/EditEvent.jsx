@@ -1,4 +1,4 @@
-// Author: Grace Yuzwin, Rachel Ha
+// Author: Grace Yuzwin, Rachel Ha, Shayne Lachapelle
 
 // NOTE:
     // most of the form code is copied from PostEvent.jsx (Rachel's code), but 
@@ -45,6 +45,17 @@ function EditEvent() {
             return;
         }
 
+        // check that it has changed
+        const hasChanges =
+            JSON.stringify(formData)
+            !==
+            JSON.stringify(originalForm);
+        
+        if (!hasChanges) {
+            alert("There are no changes to save.");
+            return;
+        }
+
         // confirm window
         const confirmed = window.confirm(
             "Save changes to this event?"
@@ -53,21 +64,6 @@ function EditEvent() {
         if (!confirmed) {
             return;
         }
-
-        // check that it has changed
-        const hasChanges =
-            JSON.stringify(formData)
-            !==
-            JSON.stringify(originalForm);
-        
-        if (!hasChanges) {
-            alert(
-                err?.response?.data?.message ??
-                err.message ??
-                "Failed to update event."
-            );
-            return;
-        } 
 
         // build the payload
         const payload = {
@@ -126,6 +122,11 @@ function EditEvent() {
                     api.get("/api/orgs/administered")
                 ]);
 
+                // The API sends UTC, but the date and time inputs are local (Montreal) time,
+                // and handleSubmit reads them back as local time.
+                const start = new Date(eventData.date);
+                const pad = (n) => String(n).padStart(2, "0");
+
                 // we now have the event data
                 const initialForm = {
                     title: eventData.title,
@@ -133,8 +134,8 @@ function EditEvent() {
                     category: eventData.category,
                     capacity: eventData.capacity ?? "",
                     cost: eventData.cost,
-                    date: eventData.date.slice(0, 10),
-                    time: eventData.date.slice(11, 16),
+                    date: `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`,
+                    time: `${pad(start.getHours())}:${pad(start.getMinutes())}`,
                     location: eventData.location,
                     imageUrl: eventData.image ?? "",
                     description: eventData.description,
