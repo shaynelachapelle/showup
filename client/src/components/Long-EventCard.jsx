@@ -26,7 +26,7 @@ function EventCard ( { id, organizationId, title, date, organization, cost, can_
             ? "Free!"
             : "$" + cost.toString();
     
-    // if the event is cancelled, make the background red
+    // if the event is cancelled, make the background grey
     const activity =
         (eventStatus === "cancelled")
             ? "cancelled" : "active";

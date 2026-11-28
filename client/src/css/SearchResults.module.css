@@ -26,15 +26,16 @@
 }
 
 .subheading {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 500;
 
     margin-top: 10px;
 }
 
 .heading {
-    font-size: 40px;
+    font-size: 30px;
     font-weight: 600;
+    margin-top: 10px;
 }
 
 .noEvents {
@@ -44,7 +45,7 @@
 .moreEvents {
     color: rgb(0, 0, 0);
 
-    font-size: 17px;
+    font-size: 15px;
 
     padding-bottom: 40px;
 }
@@ -67,6 +68,7 @@
 
 .pagination {
     color: black;
+    font-size: 12px;
 
     display: flex;
     justify-content: center;

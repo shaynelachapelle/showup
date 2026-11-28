@@ -18,9 +18,17 @@
 
 .back:hover {
     color: red;
-    outline: none;
+    border: transparent;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.back:active {
+    color: red;
     border: transparent;
     box-shadow: none;
+    text-decoration: none;
+    background-color: transparent;
 }
 
 .cancelledBanner {
@@ -201,7 +209,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 500px) {
     .spotsLeft {
         display: none;
     }

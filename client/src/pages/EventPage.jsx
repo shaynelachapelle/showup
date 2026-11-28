@@ -3,9 +3,6 @@
 // needed router imports
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 
-// stock image
-import stock from "../assets/no-image.webp"
-
 //helper functions
 import { getFormattedDate, getFormattedTime } from "../helper-functions/dates"
 import { useRsvp } from "../helper-functions/rsvp"
@@ -175,9 +172,6 @@ function EventPage() {
             org => org.id === event.organizationId
         );
 
-    // if no image was passed, make image the stock image
-    const imageSrc = event.image ?? stock;
-
     // if the cost is 0, say free
     const strCost =
         event.cost === 0
@@ -240,7 +234,8 @@ function EventPage() {
                 </div>
             )}
 
-            <img className={styles.banner} src={imageSrc} alt={event.title}></img>
+            {/* only display the image if it exists */}
+            {(event.image != null) ? <img className={styles.banner} src={event.image} alt={event.title}></img> : <div></div> }
             
             <div className={styles.outerContainer}>
                 {/* top section/left setion */}

@@ -16,7 +16,7 @@ import ContactUs from "./pages/ContactUs";
 
 // Pages with NavBar and Footer
 import Home from './pages/Home.jsx';
-import AllEvents from './pages/AllEvents.jsx';
+import Explore from './pages/Explore.jsx';
 import CategorizedEvents from './pages/CategorizedEvents.jsx';
 import MyOrgs from './pages/MyOrgs.jsx';
 import MyEvents from './pages/MyEvents.jsx';
@@ -44,7 +44,7 @@ function App() {
     <Route element={<ProtectedRoute />}>
     <Route element={<NavLayout />}>
         <Route path="/home" element={<Home />} />
-        <Route path="/explore" element={<AllEvents />} />
+        <Route path="/explore" element={<Explore />} />
         <Route path="/explore/:category" element={<CategorizedEvents />} />
         <Route path="/myorgs" element={<MyOrgs />} />
         <Route path="/myevents" element={<MyEvents />} />
