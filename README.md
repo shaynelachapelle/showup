@@ -43,6 +43,8 @@ Fill in demo data. It refuses to run on a database that already has data; add `-
 npm run seed -w server
 ```
 
+Event dates count from the day you seed, and every day for the next 3 weeks has events. Event photos and club logos are placeholders from [Lorem Picsum](https://picsum.photos), so they need an internet connection.
+
 Client (http://localhost:5173):
 
 ```bash

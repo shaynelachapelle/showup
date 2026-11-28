@@ -1,5 +1,6 @@
 // Author: Shayne Lachapelle
-// Fills the database with demo users, orgs, events, follows and RSVPs.
+// Fills the database with demo users, orgs, events, follows and RSVPs: the hand-written
+// data below, plus a larger generated set (addGeneratedData) so every page looks full.
 //   npm run seed -w server               (only runs on an empty database)
 //   npm run seed -w server -- --reset    (wipes the Showup! collections first)
 
@@ -7,6 +8,14 @@ import "dotenv/config";
 import bcrypt from "bcrypt";
 import { ObjectId } from "mongodb";
 import { db, connectDb } from "./db.js";
+import {
+  edgeEvents,
+  firstNames,
+  genericEvents,
+  lastNames,
+  moreClubs,
+  morePlaces,
+} from "./seed-data.js";
 
 // Every seeded account uses this password. The demo login is demo@mail.mcgill.ca.
 const SEED_PASSWORD = process.env.SEED_PASSWORD;
@@ -459,7 +468,175 @@ const rsvps = {
   jordan: ["bouldering", "hiit", "examYoga"],
 };
 
+// ---- Generated data ----
+
+const GENERATED_STUDENTS = 55;
+// Every day from the seed day through DENSE_DAYS - 1 gets at least EVENTS_PER_DAY active
+// events, one of them in the evening, so "Today" is never empty. Reseed a day or two before a demo.
+const DENSE_DAYS = 21;
+const EVENTS_PER_DAY = 3;
+const DAYTIME = ["09:00", "10:30", "12:00", "13:00", "14:30", "16:00", "17:00", "18:00"];
+const EVENING = ["19:00", "19:30", "20:00"];
+
+// A small random number generator (mulberry32) with a fixed seed, so every run
+// produces the same data and a bug seen once can be found again after reseeding.
+let state = 307;
+function random() {
+  state = (state + 0x6d2b79f5) | 0;
+  let t = Math.imul(state ^ (state >>> 15), 1 | state);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const randInt = (min, max) => min + Math.floor(random() * (max - min + 1));
+const pick = (list) => list[Math.floor(random() * list.length)];
+
+// Placeholder photos from Lorem Picsum. The same name always gives the same photo.
+const photo = (name, width, height) =>
+  `https://picsum.photos/seed/showup-${name}/${width}/${height}`;
+
+const emailPart = (name) =>
+  name
+    .normalize("NFD")
+    .replace(/[^A-Za-z]/g, "")
+    .toLowerCase();
+
+// Adds generated students, clubs, events, follows and RSVPs to the hand-written data above.
+function addGeneratedData() {
+  Object.assign(places, morePlaces);
+
+  const emails = new Set(Object.values(users).map((u) => u.email));
+  const students = [];
+  while (students.length < GENERATED_STUDENTS) {
+    const first = pick(firstNames);
+    const last = pick(lastNames);
+    const email = `${emailPart(first)}.${emailPart(last)}.demo@mail.mcgill.ca`;
+    if (emails.has(email)) continue;
+    emails.add(email);
+    const key = `student${students.length + 1}`;
+    users[key] = { name: `${first} ${last}`, email };
+    students.push(key);
+  }
+
+  Object.entries(moreClubs).forEach(([key, { events: _, ...club }], i) => {
+    orgs[key] = { ...club, links: {}, admins: [students[i]] };
+  });
+  orgs.boardGames.admins.push("demo"); // demo runs 3 clubs, for testing admin pages
+  const clubs = Object.keys(orgs);
+  // Half the clubs get a logo. The rest test the no-logo fallback.
+  for (const key of clubs) {
+    if (random() < 0.5) orgs[key].logo = photo(`club-${key}`, 400, 400);
+  }
+
+  let count = 0;
+  function addEvent(club, days, time) {
+    // Mostly the club's own event ideas, sometimes a generic one.
+    const own = moreClubs[club]?.events;
+    const idea = own && random() < 0.75 ? pick(own) : pick(genericEvents);
+    const [title, description, hours, place, opts = {}] = idea;
+    const event = [`gen${++count}`, club, title, description, days, time, hours, place, {
+      capacity: opts.capacity ?? (random() < 0.5 ? null : pick([20, 30, 40, 60, 100, 150])),
+      cost: opts.cost ?? (random() < 0.6 ? 0 : pick([3, 5, 10, 15, 20, 25])),
+    }];
+    events.push(event);
+    return event;
+  }
+
+  const evenings = [];
+  for (let day = 0; day < DENSE_DAYS; day++) {
+    for (let i = 1; i < EVENTS_PER_DAY; i++) addEvent(pick(clubs), day, pick(DAYTIME));
+    evenings.push(addEvent(pick(clubs), day, pick(EVENING)));
+  }
+  const extra = [];
+  for (let i = 0; i < 100; i++) {
+    extra.push(addEvent(pick(clubs), randInt(1, 60), pick([...DAYTIME, ...EVENING])));
+  }
+  for (let i = 0; i < 15; i++) addEvent(pick(clubs), randInt(-30, -1), pick(DAYTIME));
+  edgeEvents.forEach(([club, title, description, days, time, hours, place], i) => {
+    events.push([`edge${i + 1}`, club, title, description, days, time, hours, place, {}]);
+  });
+
+  for (const event of extra.slice(0, 8)) event[8].status = "cancelled";
+  const full = extra.slice(8, 13);
+  for (const event of full) event[8].capacity = 12;
+
+  // Most events get a photo. The rest test the stock-image fallback.
+  for (const [key, , , , , , , , opts] of events) {
+    if (random() < 0.8) opts.image = photo(key, 1200, 600);
+  }
+
+  const popularity = Object.fromEntries(clubs.map((key) => [key, randInt(1, 10)]));
+  const totalPopularity = clubs.reduce((sum, key) => sum + popularity[key], 0);
+  function pickPopularClub() {
+    let r = random() * totalPopularity;
+    for (const key of clubs) if ((r -= popularity[key]) < 0) return key;
+    return clubs.at(-1);
+  }
+  for (const student of students) {
+    const followed = new Set();
+    const wanted = randInt(3, 8);
+    while (followed.size < wanted) followed.add(pickPopularClub());
+    follows[student] = [...followed];
+  }
+  follows.demo.push("boardGames", "swing", "mcwics");
+
+  // RSVP counts so far, so capacities are never exceeded.
+  const going = {};
+  for (const keys of Object.values(rsvps)) {
+    for (const key of keys) going[key] = (going[key] ?? 0) + 1;
+  }
+  const hasRoom = ([key, , , , , , , , opts]) =>
+    opts.capacity == null || (going[key] ?? 0) < opts.capacity;
+  function rsvp(user, [key]) {
+    (rsvps[user] ??= []).push(key);
+    going[key] = (going[key] ?? 0) + 1;
+  }
+
+  // Filled without the demo user, so it can test a full event.
+  full.forEach((event, i) => {
+    for (let j = 0; hasRoom(event); j++) rsvp(students[(i * 12 + j) % students.length], event);
+  });
+
+  const open = events.filter(
+    ([key, , , , , , , , opts]) => key.startsWith("gen") && opts.status !== "cancelled",
+  );
+  for (const student of students) {
+    const mine = new Set(rsvps[student] ?? []);
+    const fromFollowed = open.filter(([, club]) => follows[student].includes(club));
+    const wanted = randInt(3, 10);
+    for (let tries = 0; mine.size < wanted && tries < 200; tries++) {
+      // Mostly events from clubs they follow.
+      const event = pick(fromFollowed.length && random() < 0.7 ? fromFollowed : open);
+      if (!mine.has(event[0]) && hasRoom(event)) {
+        mine.add(event[0]);
+        rsvp(student, event);
+      }
+    }
+  }
+
+  // Demo user: going to events today, this week and later.
+  for (const day of [0, 1, 3, 9, 16]) {
+    if (hasRoom(evenings[day])) rsvp("demo", evenings[day]);
+  }
+}
+
+// Throws if a day in the dense window is missing events (e.g. after editing the data above).
+function checkDailyEvents() {
+  for (let day = 0; day < DENSE_DAYS; day++) {
+    const active = events.filter(
+      ([, , , , days, , , , opts]) => days === day && (opts.status ?? "active") === "active",
+    );
+    const evening = active.some(([, , , , , time]) => time !== "soon" && time >= "19:00");
+    if (active.length < EVENTS_PER_DAY || !evening) {
+      throw new Error(
+        `Seed data error: day ${day} needs ${EVENTS_PER_DAY} active events, one at 7 PM or later.`,
+      );
+    }
+  }
+}
+
+// "soon" means 40 minutes from now, for testing an event that's about to start.
 function dateAt(daysFromToday, time) {
+  if (time === "soon") return new Date(Date.now() + 40 * 60 * 1000);
   const [hours, minutes] = time.split(":").map(Number);
   const date = new Date();
   date.setDate(date.getDate() + daysFromToday);
@@ -489,6 +666,9 @@ async function seed() {
     console.error("  npm run seed -w server -- --reset");
     process.exit(1);
   }
+  addGeneratedData();
+  checkDailyEvents();
+
   // deleteMany instead of drop keeps the indexes (e.g. the unique email index).
   for (const name of COLLECTIONS) await db.collection(name).deleteMany({});
 
@@ -522,7 +702,7 @@ async function seed() {
       name: o.name,
       slug: slugify(o.name),
       description: o.description,
-      logoUrl: null,
+      logoUrl: o.logo ?? null,
       category: o.category,
       links: o.links,
       admins: o.admins.map((u) => ids.users[u]),
@@ -553,7 +733,7 @@ async function seed() {
           capacity,
           goingCount: goingCount[key] ?? 0,
           cost: opts.cost ?? 0,
-          imageUrl: null,
+          imageUrl: opts.image ?? null,
           status: opts.status ?? "active",
           createdBy: ids.users[orgs[org].admins[0]],
           createdAt: now,
@@ -587,8 +767,10 @@ async function seed() {
       `${name.padEnd(8)} ${await db.collection(name).countDocuments()}`,
     );
   }
+  const lastDay = dateAt(DENSE_DAYS - 1, "00:00").toDateString();
   console.log(
-    `\nSeeded "${db.databaseName}". Log in as ${users.demo.email} with your SEED_PASSWORD.`,
+    `\nEvery day through ${lastDay} has at least ${EVENTS_PER_DAY} events.` +
+      `\nSeeded "${db.databaseName}". Log in as ${users.demo.email} with your SEED_PASSWORD.`,
   );
 }
 
