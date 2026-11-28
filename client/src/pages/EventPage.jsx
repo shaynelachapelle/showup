@@ -104,6 +104,15 @@ function EventPage() {
         }
     };
 
+    // back button handler
+    const handleBack = () => {
+        if (window.history.length > 1) {
+            navigate(-1);
+        } else {
+            navigate("/explore");
+        }
+    };
+
     // GET event
     const [event, setEvent] = useState({});
     const [notFound, setNotFound] = useState(false);
@@ -193,7 +202,12 @@ function EventPage() {
 
     return (
         <div className={styles.page}>
-            <Link to="/explore" className={styles.back}>← explore</Link>
+            <button
+                className={styles.back}
+                onClick={handleBack}
+            >
+                ← back
+            </button>
 
             {/* if the event is cancelled, show that */}
             {cancelled && (
@@ -295,7 +309,7 @@ function EventPage() {
                         {event.status === "active" && <CalendarButton eventId={event.id} />}
 
                         {/* only show sport left if the event has not been cancelled */}
-                        {!cancelled && (<div className={styles.text}>{spotsLeft} spots left!</div>)}
+                        {!cancelled && (<div className={styles.spotsLeft}>{spotsLeft} spots left!</div>)}
 
                     </div>
 

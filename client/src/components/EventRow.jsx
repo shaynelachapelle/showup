@@ -20,7 +20,7 @@ function EventRow({ title, events, linkTo, emptyMessage, moreMessage }) {
                     <div className={styles.title}>{title}</div>
 
                     <Link to={linkTo} className={styles.seeMore}>
-                        See All →
+                        See All
                     </Link>
                 </div>
 
@@ -38,7 +38,7 @@ function EventRow({ title, events, linkTo, emptyMessage, moreMessage }) {
             <div className={styles.title}>{title}</div>
 
             <Link to={linkTo} className={styles.seeMore}>
-                See All →
+                See All
             </Link>
         </div>
 
