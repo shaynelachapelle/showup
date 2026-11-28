@@ -101,8 +101,6 @@ function SearchResults() {
     return (
         <div className={styles.page}>
             <div className={styles.content}>
-                {/* link to go back */}
-                <Link to="/explore" className={styles.link}>Back to all events...</Link>
 
                 {/* events section */}
                 <div className={styles.heading}>Events:</div>

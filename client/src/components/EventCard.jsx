@@ -16,7 +16,7 @@ import { Link } from "react-router-dom";
 // stock image import
 import stock from "../assets/no-image.webp"
 
-function EventCard({id, organizationId, title, date, organization, cost, image, can_rsvp, isRsvped}) {
+function EventCard({id, organizationId, title, date, organization, cost, image, can_rsvp, isRsvped, eventStatus}) {
     
     // button appearance and action
     const { status, pending, toggleRsvp } = useRsvp({ id, can_rsvp, isRsvped });
@@ -26,6 +26,11 @@ function EventCard({id, organizationId, title, date, organization, cost, image, 
         image = stock;
     }
 
+    // if the event is cancelled, make the background grey
+    const activity =
+        (eventStatus === "cancelled")
+            ? "cancelled" : "active";
+
     // if the cost is 0, say free
     const strCost =
         cost === 0
@@ -33,13 +38,19 @@ function EventCard({id, organizationId, title, date, organization, cost, image, 
             : "$" + cost.toString();
 
     /* display those constants */
-    return <div className={styles.eventCard}>
+    return <div className={`${styles.eventCard} ${styles[activity]}`}>
         {/* the image is a link to that event page */}
         <Link to={`/events/${id}`} className={styles.eventImage}>
             <img src={image} alt={title}></img>
         </Link>
 
-        <div className={styles.eventOverlay}>
+        {/* If the event is cancelled, show on image */}
+        {(activity === "cancelled") && 
+            <div className={styles.cancelledOverlay}>CANCELLED</div>
+        }
+        
+        {/* RSVP button over the image */}
+        <div className={styles.rsvpOverlay}>
             <RsvpButton 
                 variant="card" 
                 status={status}

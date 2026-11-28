@@ -42,17 +42,6 @@ function NavBar() {
                     </NavLink>
 
                     <NavLink
-                        to="/explore"
-                        className={({ isActive }) =>
-                            isActive
-                                ? `${styles.allEvents} ${styles.active}`
-                                : styles.allEvents
-                        }
-                    >
-                        Explore
-                    </NavLink>
-
-                    <NavLink
                         to="/myorgs"
                         className={({ isActive }) =>
                             isActive
@@ -61,6 +50,17 @@ function NavBar() {
                         }
                     >
                         My Organizations
+                    </NavLink>
+
+                    <NavLink
+                        to="/explore"
+                        className={({ isActive }) =>
+                            isActive
+                                ? `${styles.allEvents} ${styles.active}`
+                                : styles.allEvents
+                        }
+                    >
+                        Explore
                     </NavLink>
 
                 </div>
@@ -93,19 +93,19 @@ function NavBar() {
                     </NavLink>
 
                     <NavLink
-                        to="/explore"
-                        className={styles.hamburgerLink}
-                        onClick={() => setMenuOpen(false)}
-                    >
-                        Explore 
-                    </NavLink>
-
-                    <NavLink
                         to="/myorgs"
                         className={styles.hamburgerLink}
                         onClick={() => setMenuOpen(false)}
                     >
                         My organizations
+                    </NavLink>
+
+                    <NavLink
+                        to="/explore"
+                        className={styles.hamburgerLink}
+                        onClick={() => setMenuOpen(false)}
+                    >
+                        Explore 
                     </NavLink>
 
                     {/* this is the logout button !! */}
