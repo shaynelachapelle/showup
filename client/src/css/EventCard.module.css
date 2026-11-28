@@ -117,3 +117,27 @@
     margin:0;
     padding: 0;
 }
+
+@media (max-width: 768px) {
+    .eventCard {
+        width: 220px;
+        height: 230px;
+    }
+
+    .eventInfo .title {
+        font-size: 16px;
+    }
+
+    .eventInfo .organization {
+        font-size: 12px;
+    }
+
+    .eventInfo p {
+        font-size: 12px;
+    }
+
+    .eventOverlay {
+        top: 35px;
+        right: -5px;
+    }
+}

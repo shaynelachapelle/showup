@@ -46,6 +46,8 @@ function EventPage() {
             alert("Event cancelled successfully.");
             // go to all events
             navigate(`/events/${id}`);
+            // reload to show cancelled
+            window.location.reload();
 
         } catch (err) {
             // log error
@@ -99,6 +101,15 @@ function EventPage() {
                     "Unable to delete event."
                 );
             }
+        }
+    };
+
+    // back button handler
+    const handleBack = () => {
+        if (window.history.length > 1) {
+            navigate(-1);
+        } else {
+            navigate("/explore");
         }
     };
 
@@ -191,7 +202,12 @@ function EventPage() {
 
     return (
         <div className={styles.page}>
-            <Link to="/explore" className={styles.back}>← explore</Link>
+            <button
+                className={styles.back}
+                onClick={handleBack}
+            >
+                ← back
+            </button>
 
             {/* if the event is cancelled, show that */}
             {cancelled && (
@@ -208,7 +224,8 @@ function EventPage() {
                         Edit Event
                     </Link>
 
-                    {attendeeCount > 0 && (
+                    {/* only show cancel button if the event is not cancelled */}
+                    {attendeeCount > 0 && !cancelled && (
                         <button className={styles.adminButtons} onClick={cancelEvent}>
                             Cancel Event
                         </button>
@@ -241,17 +258,19 @@ function EventPage() {
                         </Link>
                     </div>
 
-                    {/* RSVP section */}
-                    <div className={`${styles.divider} ${styles.containerCentered}`}>
-                        <RsvpButton 
-                            variant="page" 
-                            status={status}
-                            pending={pending}
-                            onClick={toggleRsvp}
-                        />
-                            
-                        <div className={styles.text}>{spotsLeft} spots left!</div>
-                    </div>
+                    {/* Only show attendees to admin */}
+                    {isAdmin && 
+                        <div className={`${styles.divider}`}>
+                            <button 
+                                className={styles.attendees}
+                                onClick={() =>
+                                    navigate(`/events/${event.id}/eventattendees`)
+                                }
+                            >
+                                View Attendees
+                            </button>
+                        </div>
+                    }
 
                     {/* the flexbox for when and where */}
                     <div className={`${styles.divider} ${styles.container}`}>
@@ -271,19 +290,27 @@ function EventPage() {
                         </div>
                     </div>
 
+                    {/* RSVP section */}
                     <div className={`${styles.divider} ${styles.containerCentered}`}>
+
+                        <RsvpButton
+                        variant="page"
+                        status={status}
+                        pending={pending}
+                        onClick={toggleRsvp}
+                        label={
+                            (cancelled && status == "going")
+                                ? "CANCELLED"
+                                : undefined
+                        }
+                        />
 
                         {/* hidden while loading and for cancelled events */}
                         {event.status === "active" && <CalendarButton eventId={event.id} />}
 
-                        <button 
-                            className={styles.attendees}
-                            onClick={() =>
-                                navigate(`/events/${event.id}/eventattendees`)
-                            }
-                        >
-                            View Attendees
-                        </button>
+                        {/* only show sport left if the event has not been cancelled */}
+                        {!cancelled && (<div className={styles.spotsLeft}>{spotsLeft} spots left!</div>)}
+
                     </div>
 
                     {/* Cost section */}

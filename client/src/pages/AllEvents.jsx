@@ -108,6 +108,59 @@ function AllEvents() {
         loadEvents();
     }
     , []);
+
+    const categories = [
+    {
+        title: "Athletics and Recreation",
+        events: athleticsEvents,
+        linkTo: "/explore/Athletics+and+Recreation"
+    },
+    {
+        title: "Charity and Environment",
+        events: charityEvents,
+        linkTo: "/explore/Charity+and+Environment"
+    },
+    {
+        title: "Community Outreach and Volunteering",
+        events: communityEvents,
+        linkTo: "/explore/Community+Outreach+and+Volunteering"
+    },
+    {
+        title: "Fine Arts, Dance and Performance",
+        events: artsEvents,
+        linkTo: "/explore/Fine+Arts,+Dance+and+Performance"
+    },
+    {
+        title: "Health and Wellness",
+        events: healthEvents,
+        linkTo: "/explore/Health+and+Wellness"
+    },
+    {
+        title: "Language and Publications",
+        events: languageEvents,
+        linkTo: "/explore/Language+and+Publications"
+    },
+    {
+        title: "Leisure and Hobbies",
+        events: leisureEvents,
+        linkTo: "/explore/Leisure+and+Hobbies"
+    },
+    {
+        title: "Networking and Leadership",
+        events: networkEvents,
+        linkTo: "/explore/Networking+and+Leadership"
+    },
+    {
+        title: "Political and Social Activism",
+        events: politicalEvents,
+        linkTo: "/explore/Political+and+Social+Activism"
+    },
+    {
+        title: "Religion and Culture",
+        events: religionEvents,
+        linkTo: "/explore/Religion+and+Culture"
+    },
+]
     
     
     return (
@@ -122,37 +175,20 @@ function AllEvents() {
 
 
             {/* event rows */}
-
-
-            {/* Athletics and Recreation row */}
-            <EventRow title="Athletics and Recreation" events={athleticsEvents} linkTo="/explore/Athletics+and+Recreation" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Charity and Environment row */}
-            <EventRow title="Charity and Environment" events={charityEvents} linkTo="/explore/Charity+and+Environment" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Community Outreach and Volunteering row */}
-            <EventRow title="Community Outreach and Volunteering" events={communityEvents} linkTo="/explore/Community+Outreach+and+Volunteering" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Fine Arts, Dance and Performance row */}
-            <EventRow title="Fine Arts, Dance and Performance" events={artsEvents} linkTo="/explore/Fine Arts,+Dance+and+Performance" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Health and Wellness row */}
-            <EventRow title="Health and Wellness" events={healthEvents} linkTo="/explore/Health+and+Wellness" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Language and Publications row */}
-            <EventRow title="Language and Publications" events={languageEvents} linkTo="/explore/Language+and+Publications" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Leisure and Hobbies row */}
-            <EventRow title="Leisure and Hobbies" events={leisureEvents} linkTo="/explore/Leisure+and+Hobbies" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Networking and Leadership row */}
-            <EventRow title="Networking and Leadership" events={networkEvents} linkTo="/explore/Networking+and+Leadership" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Political and Social Activism row */}
-            <EventRow title="Political and Social Activism" events={politicalEvents} linkTo="/explore/Political+and+Social+Activism" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
-
-            {/* Religion and Culture row */}
-            <EventRow title="Religion and Culture" events={religionEvents} linkTo="/explore/Religion+and+Culture" emptyMessage="There are currently no events in this category!" moreMessage="More events"/>
+            {/* only show the categories with active events */}
+            {categories.map(category =>
+                category.events.length > 0 && (
+                    <EventRow
+                        key={category.title}
+                        title={category.title}
+                        events={category.events}
+                        linkTo={category.linkTo}
+                        emptyMessage="There are currently no events in this category!"
+                        moreMessage="More events"
+                    />
+                )
+            )}
+            
         </div>
     </div>
     );

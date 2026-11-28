@@ -51,3 +51,16 @@
         color: #ed1b30d1;
     }
 }
+
+@media (max-width: 768px) {
+    .circle {
+        height: 79px;
+        width: 79px;
+        border-radius: 50%;
+    }
+
+    .icon {
+        height: 40px;
+        width: 40px;
+    }
+}
