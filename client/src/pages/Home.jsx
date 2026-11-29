@@ -50,7 +50,7 @@ function Home() {
             <div className={styles.sloganSection}>
                 <span className={styles.logoBold}>Show</span>
                 <span className={styles.logoText}>up</span> 
-                <span className={styles.slogan}> and discover Mcgill clubs and events! </span>
+                <span className={styles.slogan}> and discover McGill clubs and events! </span>
             </div>
         </div>
         {/* add the icons for all of the organization types */}
