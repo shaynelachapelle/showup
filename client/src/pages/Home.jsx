@@ -50,7 +50,7 @@ function Home() {
             <div className={styles.sloganSection}>
                 <span className={styles.logoBold}>Show</span>
                 <span className={styles.logoText}>up</span> 
-                <span className={styles.slogan}> and discover McGill clubs and events! </span>
+                <span className={styles.slogan}> and discover McGill organizations and events! </span>
             </div>
         </div>
         {/* add the icons for all of the organization types */}
@@ -79,8 +79,8 @@ function Home() {
             />
 
             {/* ADDED: The third row: Your Clubs */}
-            <section style={{ marginTop: "2rem", paddingLeft: "2%", paddingRight: "1rem" }}>
-                <h2 style={{ fontSize: "30px", marginBottom: "0px" }}>Your Clubs</h2>
+            <section className={styles.clubRow}>
+                <div className={styles.title}>Followed Organizations</div>
                 {followedClubs.length === 0 ? (
                     <p>You haven't followed any clubs yet!</p>
                 ) : (

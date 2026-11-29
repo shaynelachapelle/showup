@@ -87,7 +87,7 @@ function NavBar() {
                         className={styles.hamburgerLink}
                         onClick={() => setMenuOpen(false)}
                     >
-                        My events
+                        My Events
                     </NavLink>
 
                     <NavLink
@@ -95,7 +95,7 @@ function NavBar() {
                         className={styles.hamburgerLink}
                         onClick={() => setMenuOpen(false)}
                     >
-                        My organizations
+                        My Organizations
                     </NavLink>
 
                     <NavLink
