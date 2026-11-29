@@ -42,7 +42,7 @@ function Register() {
         className={styles.input}
         name="Fname"
         type="text"
-        placeholder="first name"
+        placeholder="First name"
         required
       ></input>
 
@@ -50,7 +50,7 @@ function Register() {
         className={styles.input}
         name="Lname"
         type="text"
-        placeholder="last name"
+        placeholder="Last name"
         required
       ></input>
 
@@ -58,7 +58,7 @@ function Register() {
         className={styles.input}
         name="email"
         type="email"
-        placeholder="email"
+        placeholder="Email"
         required
       ></input>
 
@@ -66,7 +66,7 @@ function Register() {
         className={styles.input}
         name="password"
         type="password"
-        placeholder="password"
+        placeholder="Password"
         required
       ></input>
 

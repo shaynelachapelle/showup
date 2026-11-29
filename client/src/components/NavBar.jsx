@@ -3,9 +3,6 @@
 // css styling
 import styles from "../css/NavBar.module.css"
 
-// logo
-import image from "../assets/logo.png"
-
 // needed for routing
 import { NavLink, Link } from 'react-router-dom';
 import { useState } from "react";
@@ -13,6 +10,7 @@ import { useState } from "react";
 // components
 import LogoutButton from "./LogoutButton";
 import SearchBar from "./SearchBar";
+import Logo from "../components/Logo-Image"
 
 function NavBar() {
 
@@ -25,8 +23,8 @@ function NavBar() {
 
             <div className={styles.navBar}>
                 {/* logo links back to home page */}
-                <Link to="/home">
-                    <img className={styles.logo} src={image} alt="ShowUp"/>
+                <Link to="/home" className={styles.link}>
+                    <Logo />
                 </Link>
 
 
@@ -38,7 +36,7 @@ function NavBar() {
                             isActive
                                 ? `${styles.myEvents} ${styles.active}`
                                 : styles.myEvents
-                        }>My events
+                        }>My Events
                     </NavLink>
 
                     <NavLink
@@ -89,7 +87,7 @@ function NavBar() {
                         className={styles.hamburgerLink}
                         onClick={() => setMenuOpen(false)}
                     >
-                        My events
+                        My Events
                     </NavLink>
 
                     <NavLink
@@ -97,7 +95,7 @@ function NavBar() {
                         className={styles.hamburgerLink}
                         onClick={() => setMenuOpen(false)}
                     >
-                        My organizations
+                        My Organizations
                     </NavLink>
 
                     <NavLink

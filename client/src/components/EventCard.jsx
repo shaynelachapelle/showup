@@ -64,7 +64,7 @@ function EventCard({id, organizationId, title, date, organization, cost, image, 
             <Link to={`/events/${id}`} className={styles.title}>{title}</Link>
 
             {/* the organization name is a link to that organization page */}
-            <Link to={`/organization/${organizationId}`} className={styles.organization}>hosted by {organization}</Link>
+            <Link to={`/organization/${organizationId}`} className={styles.organization}>Hosted by {organization}</Link>
 
             {/* no links for the date and cost */}
             <p>Date: {getFormattedDate(date)}</p>

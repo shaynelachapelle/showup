@@ -1,8 +1,10 @@
 // Author: Rachel Ha, Adam Ahmed
-import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { api } from "../api/client";
-import styles from "../css/PostEvent.module.css";
+import { useEffect, useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { api } from '../api/client';
+import EventCard from '../components/EventCard';
+import styles from '../css/PostEvent.module.css';
+import stock from '../assets/no-image.webp';
 
 const INITIAL_FORM = {
   title: "",
@@ -29,18 +31,43 @@ function formatPreviewDate(dateStr, timeStr) {
       day: "numeric",
       year: "numeric",
     });
+function getPreviewIsoDate(dateStr, timeStr) {
+  if (dateStr) {
+    const parsed = new Date(`${dateStr}T${timeStr || '12:00'}`);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString();
+    }
+  }
+  return new Date().toISOString();
+}
+
+function formatDetailSchedule(dateStr, timeStr, endDateStr, endTimeStr) {
+  if (!dateStr) return 'Date & time TBA';
+
+  const start = new Date(`${dateStr}T${timeStr || '12:00'}`);
+  if (Number.isNaN(start.getTime())) return 'Date & time TBA';
+
+  const dateOpts = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+  const timeOpts = { hour: 'numeric', minute: '2-digit' };
+
+  const startText = timeStr
+    ? `${start.toLocaleDateString('en-US', dateOpts)} at ${start.toLocaleTimeString('en-US', timeOpts)}`
+    : start.toLocaleDateString('en-US', dateOpts);
+
+  if (!endDateStr && !endTimeStr) return startText;
+
+  const end = new Date(`${endDateStr || dateStr}T${endTimeStr || timeStr || '13:00'}`);
+  if (Number.isNaN(end.getTime())) return startText;
+
+  if (!endDateStr || endDateStr === dateStr) {
+    return `${startText} – ${end.toLocaleTimeString('en-US', timeOpts)}`;
   }
 
-  let formattedTime = "";
-  if (timeStr) {
-    const [hourStr, minute] = timeStr.split(":");
-    const hour = Number(hourStr);
-    const period = hour >= 12 ? "PM" : "AM";
-    const hour12 = hour % 12 || 12;
-    formattedTime = `${hour12}:${minute} ${period}`;
-  }
+  const endText = endTimeStr
+    ? `${end.toLocaleDateString('en-US', dateOpts)} at ${end.toLocaleTimeString('en-US', timeOpts)}`
+    : end.toLocaleDateString('en-US', dateOpts);
 
-  return [formattedDate, formattedTime].filter(Boolean).join(" • ");
+  return `${startText} – ${endText}`;
 }
 
 export default function PostEvent() {
@@ -50,6 +77,7 @@ export default function PostEvent() {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [submitted, setSubmitted] = useState(false);
   const [createdEventId, setCreatedEventId] = useState(null);
+  const [previewMode, setPreviewMode] = useState('card');
 
   // Organization information and admin permissions
   const [organization, setOrganization] = useState(null);
@@ -259,6 +287,10 @@ export default function PostEvent() {
       </div>
     );
   }
+
+  const parsedCost = formData.cost === '' ? 0 : Number(formData.cost);
+  const previewCost =
+    Number.isFinite(parsedCost) && parsedCost >= 0 ? parsedCost : 0;
 
   return (
     <div className={styles.pageContainer}>
@@ -504,54 +536,93 @@ export default function PostEvent() {
 
           {/* Right Column: Live Preview */}
           <aside className={styles.previewColumn}>
-            <span className={styles.previewLabel}>Live Card Preview</span>
+            <div className={styles.previewHeader}>
+              <span className={styles.previewLabel}>Live Preview</span>
 
-            <div className={styles.previewCard}>
-              <div className={styles.previewBanner}>
-                {formData.imageUrl ? (
-                  <img
-                    src={formData.imageUrl}
-                    alt="Event cover preview"
-                    className={styles.previewBannerImg}
-                  />
-                ) : (
-                  <div className={styles.previewBannerFallback}>
-                    <span>Showup</span>
-                  </div>
-                )}
-              </div>
-
-              <div className={styles.previewBody}>
-                <p className={styles.previewOrg}>{organization.name}</p>
-                <h3 className={styles.previewTitle}>
-                  {formData.title.trim() || "Your Event Title"}
-                </h3>
-
-                <div className={styles.previewMetaList}>
-                  <div className={styles.previewMetaRow}>
-                    <span className={styles.metaDot} />
-                    <span>
-                      {formatPreviewDate(formData.date, formData.time)}
-                    </span>
-                  </div>
-                  <div className={styles.previewMetaRow}>
-                    <span className={styles.metaDot} />
-                    <span>
-                      {formData.location.trim() || "Campus location TBA"}
-                    </span>
-                  </div>
-                </div>
-
-                <p className={styles.previewDescription}>
-                  {formData.description.trim() ||
-                    "Your event description will appear here so students know what to expect."}
-                </p>
-
-                <div className={styles.previewFooter}>
-                  <span className={styles.previewRsvpBadge}>RSVP Open</span>
-                </div>
+              <div className={styles.previewToggle} role="tablist" aria-label="Preview mode">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={previewMode === 'card'}
+                  className={`${styles.toggleBtn} ${previewMode === 'card' ? styles.toggleBtnActive : ''}`}
+                  onClick={() => setPreviewMode('card')}
+                >
+                  Feed Card
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={previewMode === 'details'}
+                  className={`${styles.toggleBtn} ${previewMode === 'details' ? styles.toggleBtnActive : ''}`}
+                  onClick={() => setPreviewMode('details')}
+                >
+                  Event Details
+                </button>
               </div>
             </div>
+
+            {previewMode === 'card' ? (
+              <div className={styles.previewCardWrapper}>
+                <EventCard
+                  id="preview"
+                  organizationId={organizationId}
+                  title={formData.title.trim() || 'Your Event Title'}
+                  date={getPreviewIsoDate(formData.date, formData.time)}
+                  organization={organization.name}
+                  cost={previewCost}
+                  image={formData.imageUrl.trim() || null}
+                  can_rsvp={true}
+                  isRsvped={false}
+                  eventStatus="active"
+                />
+              </div>
+            ) : (
+              <div className={styles.detailPreviewCard}>
+                <img
+                  src={formData.imageUrl.trim() || stock}
+                  alt="Event cover preview"
+                  className={styles.detailBannerImg}
+                />
+
+                <div className={styles.detailBody}>
+                  <p className={styles.detailOrg}>Hosted by {organization.name}</p>
+                  <h3 className={styles.detailTitle}>
+                    {formData.title.trim() || 'Your Event Title'}
+                  </h3>
+
+                  <div className={styles.detailMetaList}>
+                    <p className={styles.detailMetaRow}>
+                      <strong>When:</strong>{' '}
+                      {formatDetailSchedule(
+                        formData.date,
+                        formData.time,
+                        formData.endDate,
+                        formData.endTime
+                      )}
+                    </p>
+                    <p className={styles.detailMetaRow}>
+                      <strong>Where:</strong>{' '}
+                      {formData.location.trim() || 'Campus location TBA'}
+                    </p>
+                    <p className={styles.detailMetaRow}>
+                      <strong>Cost:</strong>{' '}
+                      {previewCost === 0 ? 'Free!' : `$${previewCost}`}
+                    </p>
+                    <p className={styles.detailMetaRow}>
+                      <strong>Capacity:</strong>{' '}
+                      {formData.capacity.trim()
+                        ? `0 / ${formData.capacity} attending`
+                        : 'Unlimited'}
+                    </p>
+                  </div>
+
+                  <p className={styles.detailDescription}>
+                    {formData.description.trim() ||
+                      'Your event description will appear here so students know what to expect.'}
+                  </p>
+                </div>
+              </div>
+            )}
           </aside>
         </div>
       </div>

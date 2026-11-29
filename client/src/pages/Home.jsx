@@ -6,7 +6,7 @@ import CategoryRow from "../components/CategoryRow";
 import ClubCard from "../components/ClubCard";
 
 // needed images
-import banner from "../assets/banner.jpg";
+import banner from "../assets/banner3.jpg";
 
 // css styles
 import styles from "../css/Home.module.css";
@@ -45,8 +45,14 @@ function Home() {
     return (
     <div className={styles.page}>
         {/* show the banner  */}
-        <img className={styles.banner} src={banner} alt={"image of McGIll mascot"}/>
-
+        <div className={styles.twoColRow}>
+            <img className={styles.banner} src={banner} alt={"image of McGIll mascot"}/>
+            <div className={styles.sloganSection}>
+                <span className={styles.logoBold}>Show</span>
+                <span className={styles.logoText}>up</span> 
+                <span className={styles.slogan}> and discover McGill organizations and events! </span>
+            </div>
+        </div>
         {/* add the icons for all of the organization types */}
         <div className={styles.events}>
             <CategoryRow />
@@ -73,8 +79,8 @@ function Home() {
             />
 
             {/* ADDED: The third row: Your Clubs */}
-            <section className={styles.clubsSection}>
-                <h2 className={styles.clubsTitle}>Your Clubs</h2>
+            <section className={styles.clubRow}>
+                <div className={styles.title}>Followed Organizations</div>
                 {followedClubs.length === 0 ? (
                     <p>You haven't followed any clubs yet!</p>
                 ) : (

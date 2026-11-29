@@ -4,4 +4,39 @@
     background-color: var(--red);
     color: white;
     width: 100%;
+    text-align: center;
+}
+
+.fourCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: 1rem;
+
+  justify-items: center;
+}
+
+.cell {
+    padding: 10px;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 16px;
+
+    color: white;
+    text-decoration: none;
+}
+
+.link {
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+}
+
+@media (max-width: 1000px) {
+    .fourCol {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
 }

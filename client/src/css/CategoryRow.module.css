@@ -10,5 +10,12 @@
     display: flex;
     overflow-x: auto;
     flex-direction: row;
-    gap: 40px;
+    gap: 60px;
+}
+
+
+@media (max-width: 768px) {
+    .categories {
+        gap: 30px;
+    }
 }

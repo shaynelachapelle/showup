@@ -1,0 +1,17 @@
+/* Author: Rachel Ha */
+
+/* Inverted Logo */
+.logoSection {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  letter-spacing: -1px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.logoText {
+  color: #FFFFFF;
+  font-weight: bold;
+}

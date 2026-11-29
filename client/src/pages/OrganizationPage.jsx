@@ -4,6 +4,7 @@ import { useParams, Link } from "react-router-dom";
 import { api } from "../api/client";
 import styles from "../css/OrganizationPage.module.css";
 
+
 export default function OrganizationPage() {
   const { organizationId } = useParams();
 

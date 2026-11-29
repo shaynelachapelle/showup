@@ -39,7 +39,7 @@ function Login() {
         className={styles.input}
         name="email"
         type="email"
-        placeholder="email"
+        placeholder="Email"
         required
       ></input>
 
@@ -47,7 +47,7 @@ function Login() {
         className={styles.input}
         name="password"
         type="password"
-        placeholder="password"
+        placeholder="Password"
         required
       ></input>
 

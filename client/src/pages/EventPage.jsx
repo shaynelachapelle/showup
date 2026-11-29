@@ -200,7 +200,7 @@ function EventPage() {
                 className={styles.back}
                 onClick={handleBack}
             >
-                ← back
+                ← Back
             </button>
 
             {/* if the event is cancelled, show that */}

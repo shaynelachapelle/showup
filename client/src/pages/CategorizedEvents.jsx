@@ -90,7 +90,7 @@ function CategorizedEvents() {
                     className={styles.back}
                     onClick={handleBack}
                 >
-                    ← back
+                    ← Back
                 </button>
 
                 <div className={styles.heading}>{formatted}</div>
@@ -110,7 +110,7 @@ function CategorizedEvents() {
                     className={styles.back}
                     onClick={handleBack}
                 >
-                    ← back
+                    ← Back
                 </button>
 
                 {/* headings */}

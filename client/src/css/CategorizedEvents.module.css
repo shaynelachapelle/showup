@@ -36,6 +36,10 @@
     box-shadow: none;
 }
 
+.back:active {
+    background-color: transparent;
+}
+
 .link:hover, .moreEvents:hover {
     text-decoration: underline;
     color: var(--red);

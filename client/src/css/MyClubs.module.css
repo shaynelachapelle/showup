@@ -20,8 +20,10 @@
   font-size: 2rem;
   font-weight: 700;
   color: var(--text);
-  margin-bottom: 0.5rem;
   letter-spacing: -1px;
+
+  margin: 0 0 5px 0;
+
 }
 
 .pageSubtitle {

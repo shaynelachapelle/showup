@@ -3,17 +3,18 @@
 // css styling
 import styles from "../css/NavBar.module.css"
 
-// logo
-import image from "../assets/logo.png"
+// components
+import Logo from "../components/Logo-Image"
 
 // link import
 import { Link } from 'react-router-dom';
 
 function LoginNavbar() {
     return <div className={styles.navBar}>
-            <Link to="/">
-                <img className={styles.logo} src={image}/>
-            </Link>
+        {/* logo links back to landing page */}
+        <Link to="/" className={styles.link}>
+            <Logo />
+        </Link>
     </div>
 }
 
