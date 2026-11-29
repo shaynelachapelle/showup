@@ -1,7 +1,7 @@
 /* Author: Grace Yuzwin */
 
 .rsvpBttn {
-    border-radius: 10px;
+    border-radius: var(--radius);
 
     display: flex;
     align-items: center;
@@ -13,60 +13,60 @@
 .card {
     width: 60px;
     height: 30px;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
 
-    background-color: white;
-    color: black;
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 .page {
     width: 75px;
     height: 40px;
-    font-size: 15px;
+    font-size: 0.95rem;
 
-    background-color: #ed1b2f;
+    background-color: var(--red);
     color: white;
 }
 
 .rsvpBttn:hover {
-    background-color: #ed1b2f;
+    background-color: var(--red);
     color: white;
 }
 
 .rsvp {
-    background-color: #ed1b2f;
+    background-color: var(--red);
     color: white;
 }
 
 .going {
-    background-color: #f88b96e3;
-    color: #ed1b2f;
-    border-radius: 25px;
+    background-color: var(--red-soft);
+    color: var(--red);
+    border-radius: var(--radius);
 }
 
 .going:hover {
-    background-color: rgb(212, 57, 72);
+    background-color: rgba(237, 27, 47, 0.25);
 }
 
 .full {
-    background-color: #909090;
-    color: #1f1f1f;
+    background-color: var(--text-faint);
+    color: var(--text);
     cursor: not-allowed;
 }
 
 .cancelled {
-    background-color: #9f9f9f;
+    background-color: var(--text-faint);
     width: 100px;
     color: white;
 }
 
 .cancelled:hover {
-    background-color: #9f9f9f;
+    background-color: var(--text-faint);
     border: none;
 }
 
 .cancelled:active {
-    background-color: #6a6a6a;
+    background-color: var(--text-muted);
     border: none;
 }
 
@@ -74,6 +74,6 @@
     .page {
         width: 80px;
         height: 35px;
-        font-size: 13px;
+        font-size: 0.8rem;
     }
 }

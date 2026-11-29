@@ -5,19 +5,19 @@
     padding-right: 5%;
     padding-top: 1%;
     padding-bottom: 1%;
-    background-color: #F0F2F5;
+    background-color: var(--bg);
 }
 
 .title {
-    font-size: 30px;
+    font-size: 2rem;
     font-weight: 700;
     margin-bottom: 5px;
 }
 
 .subtitle {
-    color: rgb(71, 71, 71);
-    font-weight: 500;
-    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 0.8rem;
 }
 
 .eventContainer {
@@ -43,8 +43,8 @@
 
 .buttonTag {
     font-weight: 400;
-    font-size: 13px;
-    color: rgb(89, 89, 89);
+    font-size: 0.8rem;
+    color: var(--text-muted);
     margin-top: 20px;
 
     height: auto;
@@ -58,20 +58,20 @@
     padding-left: 20px;
     padding-right: 20px;
 
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
 
     font-weight: 400;
 }
 
 .button {
     background-color: transparent;
-    border: 1px solid rgb(175, 175, 175);
-    color: black;
+    border: 1px solid var(--text-faint);
+    color: var(--text);
 }
 
 .active {
-    background-color: #ed1b30;
-    border: 1px solid #ed1b30;
+    background-color: var(--red);
+    border: 1px solid var(--red);
 
     color: white;
 }
@@ -88,6 +88,6 @@
 
 @media (max-width: 366px) {
     .button, .active {
-        font-size: 13px;
+        font-size: 0.8rem;
     }
 }

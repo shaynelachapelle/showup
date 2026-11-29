@@ -2,9 +2,9 @@
 
 .eventCard {
     position: relative;
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: var(--surface);
     transition: transform 0.2s;
 
     display: flex;
@@ -24,7 +24,7 @@
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(237, 27, 47, 0.12);
 
-    outline: #ED1B2F solid 1.5px;
+    outline: var(--red) solid 1.5px;
 }
 
 .eventCard:hover .rsvpOverlay {
@@ -55,7 +55,7 @@
     position: absolute;
     top: 35px;
 
-    background-color: #777777;
+    background-color: var(--text-muted);
     color:white;
     font-weight: 600;
 
@@ -111,52 +111,52 @@
 } 
 
 .cancelled .title {
-    font-size: 22px;
-    font-weight: 650;
+    font-size: 1rem;
+    font-weight: 700;
     text-decoration: none;
     margin: 0;
     padding: 0;
-    color: grey;
+    color: var(--text-muted);
 }
 
 .active .title {
-    font-size: 22px;
-    font-weight: 650;
+    font-size: 1rem;
+    font-weight: 700;
     text-decoration: none;
     margin: 0;
     padding: 0;
-    color: rgb(0, 0, 0);
+    color: var(--text);
 }
 
 .cancelled .organization {
-    font-size: 15px;
-    color:grey;
+    font-size: 0.95rem;
+    color: var(--text-muted);
     margin: 0;
     padding: 0;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .active .organization {
-    font-size: 15px;
-    color:black;
+    font-size: 0.95rem;
+    color: var(--text);
     margin: 0;
     padding: 0;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .cancelled p {
-    color: grey;
-    font-size: 13px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
     font-weight: 400;
     margin:0;
     padding: 0;
 }
 
 .active p {
-    color: #363636;
-    font-size: 13px;
+    color: var(--text);
+    font-size: 0.8rem;
     font-weight: 400;
     margin:0;
     padding: 0;
@@ -169,15 +169,16 @@
     }
 
     .eventInfo .title {
-        font-size: 16px;
+        font-size: 1rem;
+        font-weight: 700;
     }
 
     .eventInfo .organization {
-        font-size: 12px;
+        font-size: 0.8rem;
     }
 
     .eventInfo p {
-        font-size: 12px;
+        font-size: 0.8rem;
     }
 
     .rsvpOverlay {

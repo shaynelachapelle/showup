@@ -84,7 +84,7 @@ function Home() {
                 {followedClubs.length === 0 ? (
                     <p>You haven't followed any clubs yet!</p>
                 ) : (
-                    <div style={{ display: "flex", gap: "1rem", overflowX: "auto", padding: "8px 4px 0.75rem" }}>
+                    <div className={styles.clubsRow}>
                         {followedClubs.map((club) => (
                             <ClubCard key={club._id || club.id} club={club} />
                         ))}

@@ -57,7 +57,7 @@ function Login() {
         </div>
       )}
 
-      <button type="submit" disabled={submitting}>
+      <button type="submit" className={styles.submit} disabled={submitting}>
         Login
       </button>
 

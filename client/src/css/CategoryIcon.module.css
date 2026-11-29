@@ -5,8 +5,8 @@
     width: 99px;
     border-radius: 50%;
 
-    background-color: rgb(255, 255, 255);
-    outline: #ED1B2F solid 0.5px;
+    background-color: var(--surface);
+    outline: var(--red) solid 0.5px;
 
     display: flex;
 
@@ -28,14 +28,14 @@
     width: 100px;
 
     text-decoration: none;
-    color:black;
+    color: var(--text);
 }
 
 .text {
     margin-top: 3px;
     font-size: 11px;
     font-weight: 600;
-    color:black;
+    color: var(--text);
     text-decoration: none;
 
     text-align: center;
@@ -44,11 +44,11 @@
 .container:hover {
     
     .circle {
-        background-color: #ed1b30d1;
+        background-color: var(--red);
     }
 
     .text { 
-        color: #ed1b30d1;
+        color: var(--red);
     }
 }
 

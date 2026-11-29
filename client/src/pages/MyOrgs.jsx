@@ -77,7 +77,6 @@ export default function MyOrgs() {
               <Link
                 to={`/organization/${org.id}`}
                 className={styles.followingBtn}
-                style={{ textDecoration: 'none' }}
               >
                 Manage Organization
               </Link>

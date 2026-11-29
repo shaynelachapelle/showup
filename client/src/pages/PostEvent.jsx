@@ -7,18 +7,30 @@ import styles from '../css/PostEvent.module.css';
 import stock from '../assets/no-image.webp';
 
 const INITIAL_FORM = {
-  title: '',
-  date: '',
-  time: '',
-  endDate: '',
-  endTime: '',
-  location: '',
-  cost: '0',
-  capacity: '',
-  imageUrl: '',
-  description: ''
+  title: "",
+  date: "",
+  time: "",
+  endDate: "",
+  endTime: "",
+  location: "",
+  cost: "0",
+  capacity: "",
+  imageUrl: "",
+  description: "",
 };
 
+function formatPreviewDate(dateStr, timeStr) {
+  if (!dateStr && !timeStr) return "Date & time TBA";
+
+  let formattedDate = "";
+  if (dateStr) {
+    const [year, month, day] = dateStr.split("-").map(Number);
+    const dateObj = new Date(year, month - 1, day);
+    formattedDate = dateObj.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
 function getPreviewIsoDate(dateStr, timeStr) {
   if (dateStr) {
     const parsed = new Date(`${dateStr}T${timeStr || '12:00'}`);
@@ -73,9 +85,9 @@ export default function PostEvent() {
 
   // Loading, submission and error states
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+  const [submitError, setSubmitError] = useState("");
 
   // Retrieve the hosting organization and verify admin permissions
   useEffect(() => {
@@ -83,7 +95,7 @@ export default function PostEvent() {
 
     async function loadOrganization() {
       setLoading(true);
-      setError('');
+      setError("");
       setOrganization(null);
       setIsOwner(false);
 
@@ -91,12 +103,12 @@ export default function PostEvent() {
       setFormData(INITIAL_FORM);
       setSubmitted(false);
       setCreatedEventId(null);
-      setSubmitError('');
+      setSubmitError("");
 
       try {
         const [orgData, administeredOrgs] = await Promise.all([
           api.get(`/api/orgs/${organizationId}`),
-          api.get('/api/orgs/administered')
+          api.get("/api/orgs/administered"),
         ]);
 
         if (ignore) return;
@@ -104,9 +116,7 @@ export default function PostEvent() {
         setOrganization(orgData);
 
         // Check whether the user administers this specific organization
-        setIsOwner(
-          administeredOrgs.some((org) => org.id === organizationId)
-        );
+        setIsOwner(administeredOrgs.some((org) => org.id === organizationId));
       } catch (err) {
         if (!ignore) {
           setError(err.message);
@@ -136,7 +146,7 @@ export default function PostEvent() {
 
     if (!isOwner || submitting) return;
 
-    setSubmitError('');
+    setSubmitError("");
     setSubmitting(true);
 
     try {
@@ -144,7 +154,7 @@ export default function PostEvent() {
       const start = new Date(`${formData.date}T${formData.time}`);
 
       if (Number.isNaN(start.getTime())) {
-        throw new Error('Please enter a valid start date and time.');
+        throw new Error("Please enter a valid start date and time.");
       }
 
       // Prepare the event information required by the API
@@ -155,45 +165,41 @@ export default function PostEvent() {
         date: start.toISOString(),
         location: formData.location.trim(),
         cost: Number(formData.cost),
-        capacity: formData.capacity.trim() === ''
-          ? null
-          : Number(formData.capacity),
-        image: formData.imageUrl.trim() || null
+        capacity:
+          formData.capacity.trim() === "" ? null : Number(formData.capacity),
+        image: formData.imageUrl.trim() || null,
       };
 
       // Validate the event cost
       if (!Number.isFinite(eventData.cost) || eventData.cost < 0) {
-        throw new Error('Cost must be a non-negative number.');
+        throw new Error("Cost must be a non-negative number.");
       }
 
       // Validate the optional capacity
       if (
         eventData.capacity !== null &&
-        (!Number.isSafeInteger(eventData.capacity) ||
-          eventData.capacity <= 0)
+        (!Number.isSafeInteger(eventData.capacity) || eventData.capacity <= 0)
       ) {
-        throw new Error('Capacity must be a positive whole number.');
+        throw new Error("Capacity must be a positive whole number.");
       }
 
       // Include an end date and time if provided
       if (formData.endDate || formData.endTime) {
         if (!formData.endDate || !formData.endTime) {
-          throw new Error('Please provide both an end date and time.');
+          throw new Error("Please provide both an end date and time.");
         }
 
-        const end = new Date(
-          `${formData.endDate}T${formData.endTime}`
-        );
+        const end = new Date(`${formData.endDate}T${formData.endTime}`);
 
         if (Number.isNaN(end.getTime()) || end <= start) {
-          throw new Error('End time must be after the start time.');
+          throw new Error("End time must be after the start time.");
         }
 
         eventData.end = end.toISOString();
       }
 
       // Create the event in MongoDB through the API
-      const result = await api.post('/api/events', eventData);
+      const result = await api.post("/api/events", eventData);
 
       setCreatedEventId(result.eventId);
       setSubmitted(true);
@@ -209,7 +215,7 @@ export default function PostEvent() {
     setFormData(INITIAL_FORM);
     setSubmitted(false);
     setCreatedEventId(null);
-    setSubmitError('');
+    setSubmitError("");
   };
 
   // Loading state
@@ -236,9 +242,7 @@ export default function PostEvent() {
     return (
       <div className={styles.pageContainer}>
         <p>Only organization administrators can post events.</p>
-        <Link to={`/organization/${organizationId}`}>
-          Back to Organization
-        </Link>
+        <Link to={`/organization/${organizationId}`}>Back to Organization</Link>
       </div>
     );
   }
@@ -255,15 +259,12 @@ export default function PostEvent() {
           </h1>
 
           <p className={styles.successSubtitle}>
-            <strong>{formData.title}</strong> hosted by{' '}
-            {organization.name} is now live on Showup.
+            <strong>{formData.title}</strong> hosted by {organization.name} is
+            now live on Showup.
           </p>
 
           <div className={styles.successActions}>
-            <Link
-              to={`/events/${createdEventId}`}
-              className={styles.submitBtn}
-            >
+            <Link to={`/events/${createdEventId}`} className={styles.submitBtn}>
               View Event
             </Link>
 
@@ -299,7 +300,8 @@ export default function PostEvent() {
             Post an <span className={styles.highlight}>Event</span>
           </h1>
           <p className={styles.pageSubtitle}>
-            Create a listing for your club and preview how it will appear to McGill students.
+            Create a listing for your club and preview how it will appear to
+            McGill students.
           </p>
         </header>
 
@@ -311,7 +313,9 @@ export default function PostEvent() {
               <h2 className={styles.sectionHeading}>Event Details</h2>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="title" className={styles.label}>Event Title</label>
+                <label htmlFor="title" className={styles.label}>
+                  Event Title
+                </label>
                 <input
                   id="title"
                   name="title"
@@ -346,7 +350,9 @@ export default function PostEvent() {
 
               <div className={styles.twoColRow}>
                 <div className={styles.fieldGroup}>
-                  <label htmlFor="date" className={styles.label}>Date</label>
+                  <label htmlFor="date" className={styles.label}>
+                    Date
+                  </label>
                   <input
                     id="date"
                     name="date"
@@ -359,7 +365,9 @@ export default function PostEvent() {
                 </div>
 
                 <div className={styles.fieldGroup}>
-                  <label htmlFor="time" className={styles.label}>Start Time</label>
+                  <label htmlFor="time" className={styles.label}>
+                    Start Time
+                  </label>
                   <input
                     id="time"
                     name="time"
@@ -376,7 +384,8 @@ export default function PostEvent() {
               <div className={styles.twoColRow}>
                 <div className={styles.fieldGroup}>
                   <label htmlFor="endDate" className={styles.label}>
-                    End Date <span className={styles.optionalTag}>(Optional)</span>
+                    End Date{" "}
+                    <span className={styles.optionalTag}>(Optional)</span>
                   </label>
                   <input
                     id="endDate"
@@ -390,7 +399,8 @@ export default function PostEvent() {
 
                 <div className={styles.fieldGroup}>
                   <label htmlFor="endTime" className={styles.label}>
-                    End Time <span className={styles.optionalTag}>(Optional)</span>
+                    End Time{" "}
+                    <span className={styles.optionalTag}>(Optional)</span>
                   </label>
                   <input
                     id="endTime"
@@ -404,7 +414,9 @@ export default function PostEvent() {
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="location" className={styles.label}>Location</label>
+                <label htmlFor="location" className={styles.label}>
+                  Location
+                </label>
                 <input
                   id="location"
                   name="location"
@@ -438,7 +450,8 @@ export default function PostEvent() {
 
                 <div className={styles.fieldGroup}>
                   <label htmlFor="capacity" className={styles.label}>
-                    Capacity <span className={styles.optionalTag}>(Optional)</span>
+                    Capacity{" "}
+                    <span className={styles.optionalTag}>(Optional)</span>
                   </label>
                   <input
                     id="capacity"
@@ -457,11 +470,14 @@ export default function PostEvent() {
 
             {/* Section 3: Media & Description */}
             <div className={styles.sectionBlock}>
-              <h2 className={styles.sectionHeading}>Extras &amp; Description</h2>
+              <h2 className={styles.sectionHeading}>
+                Extras &amp; Description
+              </h2>
 
               <div className={styles.fieldGroup}>
                 <label htmlFor="imageUrl" className={styles.label}>
-                  Cover Image URL <span className={styles.optionalTag}>(Optional)</span>
+                  Cover Image URL{" "}
+                  <span className={styles.optionalTag}>(Optional)</span>
                 </label>
                 <input
                   id="imageUrl"
@@ -475,7 +491,9 @@ export default function PostEvent() {
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="description" className={styles.label}>Description</label>
+                <label htmlFor="description" className={styles.label}>
+                  Description
+                </label>
                 <textarea
                   id="description"
                   name="description"
@@ -491,7 +509,7 @@ export default function PostEvent() {
 
             {/* Display any event submission errors */}
             {submitError && (
-              <p role="alert" style={{ color: 'red' }}>
+              <p role="alert" className={styles.submitError}>
                 {submitError}
               </p>
             )}
@@ -511,7 +529,7 @@ export default function PostEvent() {
                 className={styles.submitBtn}
                 disabled={submitting}
               >
-                {submitting ? 'Publishing...' : 'Publish Event'}
+                {submitting ? "Publishing..." : "Publish Event"}
               </button>
             </div>
           </form>

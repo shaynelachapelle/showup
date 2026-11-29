@@ -10,9 +10,9 @@
 .clubsTitle {
   margin-top: 20px;
   margin-bottom: 10px;
-  font-size: 30px;
-  font-weight: 600;
-  color: #ed1b2f;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .clubFilters {
@@ -25,10 +25,10 @@
 .categorySelect {
   padding: 10px 14px;
   font-size: 0.95rem;
-  border: 1.5px solid #D0D5DD;
-  border-radius: 8px;
-  background-color: #FFFFFF;
-  color: #222222;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 .searchInput {
@@ -39,7 +39,7 @@
 .searchInput:focus,
 .categorySelect:focus {
   outline: none;
-  border-color: #ed1b2f;
+  border-color: var(--red);
 }
 
 .clubsGrid {
@@ -50,7 +50,7 @@
 }
 
 .emptyClubs {
-  color: #666666;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -65,15 +65,18 @@
 .createClubBtn {
   display: inline-block;
   padding: 12px 20px;
-  background-color: #ed1b2f;
-  color: #ffffff;
-  border-radius: 8px;
+  background-color: var(--red);
+  color: white;
+  border-radius: var(--radius);
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.2s;
+  border: 1.5px solid var(--red);
 }
 
 .createClubBtn:hover {
-  background-color: #c91526;
+  background-color: var(--red-dark);
+  border-color: var(--red-dark);
+  color: white;
 }

@@ -18,10 +18,10 @@
 
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
 
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     overflow: hidden;
 
-    color: black;
+    color: var(--text);
     text-decoration: none;
 }
 
@@ -31,11 +31,11 @@
 
     cursor: pointer;
 
-    outline: #ED1B2F solid 1.5px;
+    outline: var(--red) solid 1.5px;
 }
 
 .active {
-    background-color: rgb(255, 255, 255);
+    background-color: var(--surface);
 }
 
 .cancelled {
@@ -43,9 +43,9 @@
 }
 
 .cardTitle {
-    font-size: 17px;
-    font-weight: 600;
-    color: black;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
     text-decoration: none;
 }
 
@@ -54,9 +54,9 @@
 }
 
 .cardSubtitle, .cardSubtitleOrg {
-    font-size: 13px;
-    font-weight: 450;
-    color: rgb(133, 133, 133); 
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
     text-decoration: none; 
 }
 
@@ -71,10 +71,11 @@
 
 @media (max-width: 500px) {
     .cardTitle {
-        font-size: 15px;
+        font-size: 1rem;
+        font-weight: 700;
     }
 
     .cardSubtitle, .cardSubtitleOrg {
-        font-size: 12px;
+        font-size: 0.8rem;
     }
 }
