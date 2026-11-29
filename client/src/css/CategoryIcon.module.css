@@ -56,11 +56,29 @@
     .circle {
         height: 79px;
         width: 79px;
-        border-radius: 50%;
     }
 
     .icon {
         height: 40px;
         width: 40px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .circle {
+        height: 120px;
+        width: 120px;
+
+        margin-left: 20px;
+    }
+
+    .icon {
+        height: 60px;
+        width: 60px;
+    }
+
+    .text {
+        font-size: 14px;
+        margin-left: 20px;
     }
 }
