@@ -6,7 +6,7 @@ import CategoryRow from "../components/CategoryRow";
 import ClubCard from "../components/ClubCard";
 
 // needed images
-import banner from "../assets/banner.jpg";
+import banner from "../assets/banner3.jpg";
 
 // css styles
 import styles from "../css/Home.module.css";
@@ -45,8 +45,14 @@ function Home() {
     return (
     <div className={styles.page}>
         {/* show the banner  */}
-        <img className={styles.banner} src={banner} alt={"image of McGIll mascot"}/>
-
+        <div className={styles.twoColRow}>
+            <img className={styles.banner} src={banner} alt={"image of McGIll mascot"}/>
+            <div className={styles.sloganSection}>
+                <span className={styles.logoBold}>Show</span>
+                <span className={styles.logoText}>up</span> 
+                <span className={styles.slogan}> and discover Mcgill clubs and events! </span>
+            </div>
+        </div>
         {/* add the icons for all of the organization types */}
         <div className={styles.events}>
             <CategoryRow />
