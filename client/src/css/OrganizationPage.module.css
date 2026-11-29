@@ -108,17 +108,16 @@
 }
 
 .clubName {
-  margin: 0 0 0.3rem 0;
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: #222222;
-  letter-spacing: -0.5px;
+  margin: 0 0 5px 0;
+  font-size: 30px;
+  font-weight: 700;
 }
 
 .clubMeta {
   margin: 0;
-  font-size: 0.95rem;
-  color: #666666;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(71, 71, 71);
 }
 
 /* Header Action Buttons */
@@ -197,7 +196,7 @@
 .sectionTitle {
   margin: 0 0 1rem 0;
   font-size: 1.3rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #222222;
 }
 
@@ -287,14 +286,15 @@
 .eventTitle {
   margin: 0 0 0.25rem 0;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #222222;
 }
 
 .eventMeta {
   margin: 0;
-  font-size: 0.9rem;
-  color: #666666;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(71, 71, 71);
 }
 
 .eventActions {

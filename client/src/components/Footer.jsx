@@ -14,17 +14,17 @@ function Footer() {
             <div className={styles.cell}>
                 <Link to="/home" className={styles.title}>Showup</Link><br></br>
 
-                <Link to="/contactus" className={styles.link}>contact us</Link>
+                <Link to="/contactus" className={styles.link}>Contact Us</Link>
             </div>
 
             {/* Second cell, main navigations */}
             <div className={styles.cell}>
                 <div className={styles.title}>Navigate</div>
 
-                <Link to="/home" className={styles.link}>home</Link><br></br>
-                <Link to="/myevents" className={styles.link}>my events</Link><br></br>
-                <Link to="/myorgs" className={styles.link}>my organizations</Link><br></br>
-                <Link to="/explore" className={styles.link}>explore</Link><br></br>
+                <Link to="/home" className={styles.link}>Home</Link><br></br>
+                <Link to="/myevents" className={styles.link}>My Events</Link><br></br>
+                <Link to="/myorgs" className={styles.link}>My Organizations</Link><br></br>
+                <Link to="/explore" className={styles.link}>Explore</Link><br></br>
             </div>
         </div>
     </div>

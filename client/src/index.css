@@ -56,3 +56,7 @@ button:focus-visible {
     background-color: #ffffff;
   }
 }
+
+:root {
+  color-scheme: light;
+}

@@ -11,7 +11,7 @@ function RsvpButton({ variant = "card", status = "rsvp", pending = false, onClic
         text = "RSVP";
 
         if (status === "going") {
-            text = "✓ going";
+            text = "✓ Going";
         }
         else if (status === "full") {
             text = "FULL";

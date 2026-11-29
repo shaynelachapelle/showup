@@ -36,7 +36,7 @@ function NavBar() {
                             isActive
                                 ? `${styles.myEvents} ${styles.active}`
                                 : styles.myEvents
-                        }>My events
+                        }>My Events
                     </NavLink>
 
                     <NavLink
