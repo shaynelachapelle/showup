@@ -85,7 +85,7 @@ function MyEvents() {
     return (
         <div className={styles.pageContainer}>
             {/* heading */}
-            <div className={styles.title}>My events</div>
+            <div className={styles.title}>My Events</div>
             <div className={styles.subtitle}>Events from the organizations you follow and everything you've RSVP'd to.</div>
             
             {/* Calendar Export */}
