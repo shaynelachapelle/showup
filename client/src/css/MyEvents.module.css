@@ -66,7 +66,6 @@
 .button {
     background-color: transparent;
     border: 1px solid rgb(175, 175, 175);
-
     color: black;
 }
 
@@ -84,5 +83,11 @@
 
     .calendarContainer {
         flex-direction: row-reverse;
+    }
+}
+
+@media (max-width: 366px) {
+    .button, .active {
+        font-size: 13px;
     }
 }

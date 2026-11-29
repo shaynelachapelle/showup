@@ -318,7 +318,7 @@ router.get('/:id/members', async (req, res, next) => {
 
     if (!isAdmin) {
       return res.status(403).json({
-        error: 'Only club administrators can view members.'
+        error: 'Only club administrators can view followers.'
       });
     }
 

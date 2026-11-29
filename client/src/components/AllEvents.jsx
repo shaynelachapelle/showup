@@ -1,8 +1,7 @@
 // Author: Grace Yuzwin
 
 // components
-import EventRow from "../components/EventRow";
-import AllClubs from "../components/AllClubs";
+import EventRow from "./EventRow";
 
 // css styles
 import styles from "../css/AllEvents.module.css"
@@ -13,7 +12,7 @@ import {api} from "../api/client"
 
 function AllEvents() {
 
-    // GET call
+    // GET call for every category
     const [athleticsEvents, setathleticsEvents] = useState([]);
     const [charityEvents,   setcharityEvents]   = useState([]);
     const [communityEvents, setcommunityEvents] = useState([]);
@@ -109,70 +108,66 @@ function AllEvents() {
     }
     , []);
 
+    // all of the categories and their links and data
     const categories = [
-    {
-        title: "Athletics and Recreation",
-        events: athleticsEvents,
-        linkTo: "/explore/Athletics+and+Recreation"
-    },
-    {
-        title: "Charity and Environment",
-        events: charityEvents,
-        linkTo: "/explore/Charity+and+Environment"
-    },
-    {
-        title: "Community Outreach and Volunteering",
-        events: communityEvents,
-        linkTo: "/explore/Community+Outreach+and+Volunteering"
-    },
-    {
-        title: "Fine Arts, Dance and Performance",
-        events: artsEvents,
-        linkTo: "/explore/Fine+Arts,+Dance+and+Performance"
-    },
-    {
-        title: "Health and Wellness",
-        events: healthEvents,
-        linkTo: "/explore/Health+and+Wellness"
-    },
-    {
-        title: "Language and Publications",
-        events: languageEvents,
-        linkTo: "/explore/Language+and+Publications"
-    },
-    {
-        title: "Leisure and Hobbies",
-        events: leisureEvents,
-        linkTo: "/explore/Leisure+and+Hobbies"
-    },
-    {
-        title: "Networking and Leadership",
-        events: networkEvents,
-        linkTo: "/explore/Networking+and+Leadership"
-    },
-    {
-        title: "Political and Social Activism",
-        events: politicalEvents,
-        linkTo: "/explore/Political+and+Social+Activism"
-    },
-    {
-        title: "Religion and Culture",
-        events: religionEvents,
-        linkTo: "/explore/Religion+and+Culture"
-    },
-]
+        {
+            title: "Athletics and Recreation",
+            events: athleticsEvents,
+            linkTo: "/explore/Athletics+and+Recreation"
+        },
+        {
+            title: "Charity and Environment",
+            events: charityEvents,
+            linkTo: "/explore/Charity+and+Environment"
+        },
+        {
+            title: "Community Outreach and Volunteering",
+            events: communityEvents,
+            linkTo: "/explore/Community+Outreach+and+Volunteering"
+        },
+        {
+            title: "Fine Arts, Dance and Performance",
+            events: artsEvents,
+            linkTo: "/explore/Fine+Arts,+Dance+and+Performance"
+        },
+        {
+            title: "Health and Wellness",
+            events: healthEvents,
+            linkTo: "/explore/Health+and+Wellness"
+        },
+        {
+            title: "Language and Publications",
+            events: languageEvents,
+            linkTo: "/explore/Language+and+Publications"
+        },
+        {
+            title: "Leisure and Hobbies",
+            events: leisureEvents,
+            linkTo: "/explore/Leisure+and+Hobbies"
+        },
+        {
+            title: "Networking and Leadership",
+            events: networkEvents,
+            linkTo: "/explore/Networking+and+Leadership"
+        },
+        {
+            title: "Political and Social Activism",
+            events: politicalEvents,
+            linkTo: "/explore/Political+and+Social+Activism"
+        },
+        {
+            title: "Religion and Culture",
+            events: religionEvents,
+            linkTo: "/explore/Religion+and+Culture"
+        },
+    ]
     
     
     return (
     <div>
         <div className={styles.page}>
-            {/* All Clubs section */}
-            <AllClubs />
-            
-
-            {/* page title */}
+            {/* title */}
             <div className={styles.title}>All Events</div>
-
 
             {/* event rows */}
             {/* only show the categories with active events */}

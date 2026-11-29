@@ -3,9 +3,6 @@
 // css styling
 import styles from "../css/NavBar.module.css"
 
-// logo
-import image from "../assets/logo.png"
-
 // needed for routing
 import { NavLink, Link } from 'react-router-dom';
 import { useState } from "react";
@@ -13,6 +10,7 @@ import { useState } from "react";
 // components
 import LogoutButton from "./LogoutButton";
 import SearchBar from "./SearchBar";
+import Logo from "../components/Logo-Image"
 
 function NavBar() {
 
@@ -25,8 +23,8 @@ function NavBar() {
 
             <div className={styles.navBar}>
                 {/* logo links back to home page */}
-                <Link to="/home">
-                    <img className={styles.logo} src={image} alt="ShowUp"/>
+                <Link to="/home" className={styles.link}>
+                    <Logo />
                 </Link>
 
 
@@ -42,17 +40,6 @@ function NavBar() {
                     </NavLink>
 
                     <NavLink
-                        to="/explore"
-                        className={({ isActive }) =>
-                            isActive
-                                ? `${styles.allEvents} ${styles.active}`
-                                : styles.allEvents
-                        }
-                    >
-                        Explore
-                    </NavLink>
-
-                    <NavLink
                         to="/myorgs"
                         className={({ isActive }) =>
                             isActive
@@ -61,6 +48,17 @@ function NavBar() {
                         }
                     >
                         My Organizations
+                    </NavLink>
+
+                    <NavLink
+                        to="/explore"
+                        className={({ isActive }) =>
+                            isActive
+                                ? `${styles.allEvents} ${styles.active}`
+                                : styles.allEvents
+                        }
+                    >
+                        Explore
                     </NavLink>
 
                 </div>
@@ -93,19 +91,19 @@ function NavBar() {
                     </NavLink>
 
                     <NavLink
-                        to="/explore"
-                        className={styles.hamburgerLink}
-                        onClick={() => setMenuOpen(false)}
-                    >
-                        Explore 
-                    </NavLink>
-
-                    <NavLink
                         to="/myorgs"
                         className={styles.hamburgerLink}
                         onClick={() => setMenuOpen(false)}
                     >
                         My organizations
+                    </NavLink>
+
+                    <NavLink
+                        to="/explore"
+                        className={styles.hamburgerLink}
+                        onClick={() => setMenuOpen(false)}
+                    >
+                        Explore 
                     </NavLink>
 
                     {/* this is the logout button !! */}
