@@ -10,7 +10,7 @@ function Footer() {
     return <div className={styles.footer}>
         <div className={styles.fourCol}>
 
-            {/* first cell, contct us */}
+            {/* first cell, contact us */}
             <div className={styles.cell}>
                 <Link to="/home" className={styles.title}>Showup</Link><br></br>
 
