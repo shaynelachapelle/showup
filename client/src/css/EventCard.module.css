@@ -186,8 +186,8 @@
     }
 
     .cancelledOverlay {
-    top: 35px;
-    font-size: 13px;
-    width: 220px;
-}
+        top: 35px;
+        font-size: 13px;
+        width: 220px;
+    }
 }

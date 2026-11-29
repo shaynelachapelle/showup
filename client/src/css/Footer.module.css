@@ -32,3 +32,10 @@
     font-size: 14px;
     color: white;
 }
+
+@media (max-width: 1000px) {
+    .fourCol {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+}
