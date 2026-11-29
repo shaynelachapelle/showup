@@ -12,3 +12,10 @@
     flex-direction: row;
     gap: 60px;
 }
+
+
+@media (max-width: 768px) {
+    .categories {
+        gap: 30px;
+    }
+}

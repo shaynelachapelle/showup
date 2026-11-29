@@ -40,7 +40,7 @@ function Explore() {
                     }`}
                     onClick={() => setFilter("clubs")}
                 >
-                    Clubs
+                    Organizations
                 </button>
                 <button 
                     className={`${styles.button} ${

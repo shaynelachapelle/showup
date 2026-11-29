@@ -68,10 +68,10 @@ export default function AllClubs() {
     return (
         <div className={styles.clubsSection}>
             <div className={styles.clubsHeader}>
-                <h2 className={styles.clubsTitle}>All Clubs</h2>
+                <h2 className={styles.clubsTitle}>All Organizations</h2>
 
                 <Link to="/createclub" className={styles.createClubBtn}>
-                    + Make a Club
+                    + Make an Organization
                 </Link>
             </div>
 
@@ -79,7 +79,7 @@ export default function AllClubs() {
             <div className={styles.clubFilters}>
                 <input
                     type="text"
-                    placeholder="Search clubs..."
+                    placeholder="Search organizations..."
                     value={clubSearch}
                     onChange={(e) => setClubSearch(e.target.value)}
                     className={styles.searchInput}

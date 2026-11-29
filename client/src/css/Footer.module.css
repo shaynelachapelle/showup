@@ -4,6 +4,7 @@
     background-color: #ed1b2f;
     color: white;
     width: 100%;
+    text-align: center;
 }
 
 .fourCol {
@@ -31,4 +32,11 @@
     font-weight: 400;
     font-size: 14px;
     color: white;
+}
+
+@media (max-width: 1000px) {
+    .fourCol {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
 }
