@@ -1,8 +1,8 @@
 // Author: Rachel Ha, Adam Ahmed
-import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { api } from '../api/client';
-import styles from '../css/OrganizationPage.module.css';
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+import { api } from "../api/client";
+import styles from "../css/OrganizationPage.module.css";
 
 export default function OrganizationPage() {
   const { organizationId } = useParams();
@@ -16,27 +16,27 @@ export default function OrganizationPage() {
 
   // Loading, error and request states
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [actionError, setActionError] = useState('');
+  const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [updatingFollow, setUpdatingFollow] = useState(false);
 
   // Organization members and member list visibility
   const [members, setMembers] = useState([]);
   const [showMembers, setShowMembers] = useState(false);
   const [loadingMembers, setLoadingMembers] = useState(false);
-  const [membersError, setMembersError] = useState('');
+  const [membersError, setMembersError] = useState("");
 
   // Owner inline edit state
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState({
-    name: '',
-    description: '',
-    image: ''
+    name: "",
+    description: "",
+    image: "",
   });
 
   // Edit request and error states
   const [savingEdit, setSavingEdit] = useState(false);
-  const [editError, setEditError] = useState('');
+  const [editError, setEditError] = useState("");
 
   // Fetch organization details and check admin permissions
   useEffect(() => {
@@ -44,32 +44,32 @@ export default function OrganizationPage() {
 
     async function loadClub() {
       setLoading(true);
-      setError('');
-      setActionError('');
+      setError("");
+      setActionError("");
       setIsOwner(false);
       setClub(null);
-      
+
       // Reset the member list when navigating to another organization
       setMembers([]);
       setShowMembers(false);
       setLoadingMembers(false);
-      setMembersError('');
+      setMembersError("");
 
       // Reset the edit form when navigating to another organization
       setIsEditing(false);
       setEditForm({
-        name: '',
-        description: '',
-        image: ''
+        name: "",
+        description: "",
+        image: "",
       });
       setSavingEdit(false);
-      setEditError('');
+      setEditError("");
 
       try {
         // Fetch both endpoints in parallel
         const [clubData, administeredOrgs] = await Promise.all([
           api.get(`/api/orgs/${organizationId}`),
-          api.get('/api/orgs/administered')
+          api.get("/api/orgs/administered"),
         ]);
 
         if (ignore) return;
@@ -78,9 +78,7 @@ export default function OrganizationPage() {
         setIsFollowing(clubData.isJoined);
 
         // Check whether the logged-in student administers this organization
-        setIsOwner(
-          administeredOrgs.some((org) => org.id === organizationId)
-        );
+        setIsOwner(administeredOrgs.some((org) => org.id === organizationId));
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -102,7 +100,7 @@ export default function OrganizationPage() {
     if (updatingFollow) return;
 
     setUpdatingFollow(true);
-    setActionError('');
+    setActionError("");
 
     try {
       if (isFollowing) {
@@ -131,13 +129,11 @@ export default function OrganizationPage() {
     }
 
     setLoadingMembers(true);
-    setMembersError('');
+    setMembersError("");
     setShowMembers(true);
 
     try {
-      const data = await api.get(
-        `/api/orgs/${organizationId}/members`
-      );
+      const data = await api.get(`/api/orgs/${organizationId}/members`);
 
       setMembers(data.names);
     } catch (err) {
@@ -151,20 +147,20 @@ export default function OrganizationPage() {
   function handleToggleEdit() {
     if (!isOwner || savingEdit) return;
 
-    setEditError('');
+    setEditError("");
 
     // Populate the form with the current organization information
     if (!isEditing) {
       setEditForm({
         name: club.name,
         description: club.description,
-        image: club.image || ''
+        image: club.image || "",
       });
     }
 
     setIsEditing((prev) => !prev);
   }
-  
+
   // Save updated organization information to the backend
   async function handleSaveEdit(e) {
     e.preventDefault();
@@ -172,23 +168,21 @@ export default function OrganizationPage() {
     if (!isOwner || savingEdit) return;
 
     setSavingEdit(true);
-    setEditError('');
+    setEditError("");
 
     try {
       // Prepare the updated organization information
       const updates = {
         name: editForm.name.trim(),
         description: editForm.description.trim(),
-        image: editForm.image.trim()
+        image: editForm.image.trim(),
       };
 
       // Save the changes in MongoDB
       await api.patch(`/api/orgs/${organizationId}`, updates);
 
       // Retrieve the updated organization information
-      const updatedClub = await api.get(
-        `/api/orgs/${organizationId}`
-      );
+      const updatedClub = await api.get(`/api/orgs/${organizationId}`);
 
       setClub(updatedClub);
       setIsEditing(false);
@@ -212,7 +206,7 @@ export default function OrganizationPage() {
   if (error || !club) {
     return (
       <div className={styles.pageContainer}>
-        <p>{error || 'Organization not found.'}</p>
+        <p>{error || "Organization not found."}</p>
       </div>
     );
   }
@@ -223,7 +217,6 @@ export default function OrganizationPage() {
   return (
     <div className={styles.pageContainer}>
       <div className={styles.contentWrapper}>
-
         {/* Club Header Card */}
         <header className={styles.headerCard}>
           <div className={styles.clubIdentity}>
@@ -243,16 +236,12 @@ export default function OrganizationPage() {
             <div>
               <div className={styles.badgeRow}>
                 {club.category && (
-                  <span className={styles.categoryBadge}>
-                    {club.category}
-                  </span>
+                  <span className={styles.categoryBadge}>{club.category}</span>
                 )}
 
                 {/* Only display the admin badge to organization admins */}
                 {isOwner && (
-                  <span className={styles.ownerBadge}>
-                    Admin View
-                  </span>
+                  <span className={styles.ownerBadge}>Admin View</span>
                 )}
               </div>
 
@@ -279,11 +268,11 @@ export default function OrganizationPage() {
                 onClick={handleToggleEdit}
                 disabled={savingEdit}
               >
-                {isEditing ? 'Cancel Edit' : 'Edit Club'}
+                {isEditing ? "Cancel Edit" : "Edit Club"}
               </button>
             )}
-            
-            {/* Only organization admins can view the member list */}
+
+            {/* Only organization admins can view the follower list */}
             {isOwner && (
               <button
                 type="button"
@@ -292,29 +281,25 @@ export default function OrganizationPage() {
                 disabled={loadingMembers}
               >
                 {loadingMembers
-                  ? 'Loading...'
+                  ? "Loading..."
                   : showMembers
-                    ? 'Hide Members'
-                    : 'View Members'}
+                    ? "Hide Followers"
+                    : "View Followers"}
               </button>
             )}
 
             {/* Following is available to both students and admins */}
             <button
               type="button"
-              className={
-                isFollowing
-                  ? styles.followingBtn
-                  : styles.primaryBtn
-              }
+              className={isFollowing ? styles.followingBtn : styles.primaryBtn}
               onClick={handleFollow}
               disabled={updatingFollow}
             >
               {updatingFollow
-                ? 'Updating...'
+                ? "Updating..."
                 : isFollowing
-                  ? 'Following ✓'
-                  : 'Follow'}
+                  ? "Following ✓"
+                  : "Follow"}
             </button>
           </div>
 
@@ -327,7 +312,6 @@ export default function OrganizationPage() {
 
           {isOwner && isEditing ? (
             <form onSubmit={handleSaveEdit} className={styles.editForm}>
-
               {/* Organization name */}
               <div className={styles.fieldGroup}>
                 <label htmlFor="name" className={styles.label}>
@@ -341,7 +325,7 @@ export default function OrganizationPage() {
                   onChange={(e) =>
                     setEditForm((prev) => ({
                       ...prev,
-                      name: e.target.value
+                      name: e.target.value,
                     }))
                   }
                   className={styles.input}
@@ -361,7 +345,7 @@ export default function OrganizationPage() {
                   onChange={(e) =>
                     setEditForm((prev) => ({
                       ...prev,
-                      image: e.target.value
+                      image: e.target.value,
                     }))
                   }
                   className={styles.input}
@@ -382,7 +366,7 @@ export default function OrganizationPage() {
                   onChange={(e) =>
                     setEditForm((prev) => ({
                       ...prev,
-                      description: e.target.value
+                      description: e.target.value,
                     }))
                   }
                   className={styles.textarea}
@@ -399,70 +383,62 @@ export default function OrganizationPage() {
                   className={styles.primaryBtn}
                   disabled={savingEdit}
                 >
-                  {savingEdit ? 'Saving...' : 'Save Changes'}
+                  {savingEdit ? "Saving..." : "Save Changes"}
                 </button>
               </div>
             </form>
           ) : (
-            <p className={styles.description}>
-              {club.description}
-            </p>
+            <p className={styles.description}>{club.description}</p>
           )}
         </section>
-        
-        {/* Organization Members Section (Admins Only) */}
+
+        {/* Followers Section (Admins Only) */}
         {isOwner && showMembers && (
           <section className={styles.sectionCard}>
             <div className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>Members</h2>
+              <h2 className={styles.sectionTitle}>Followers</h2>
 
               {!loadingMembers && !membersError && (
                 <span className={styles.eventCountTag}>
-                  {members.length} members
+                  {members.length}{" "}
+                  {members.length === 1 ? "follower" : "followers"}
                 </span>
               )}
             </div>
 
-            {loadingMembers && <p>Loading members...</p>}
+            {loadingMembers && <p>Loading followers...</p>}
 
             {membersError && <p role="alert">{membersError}</p>}
 
-            {!loadingMembers && !membersError && (
-              members.length === 0 ? (
-                <p className={styles.emptyText}>
-                  No members yet.
-                </p>
+            {!loadingMembers &&
+              !membersError &&
+              (members.length === 0 ? (
+                <p className={styles.emptyText}>No followers yet.</p>
               ) : (
                 <div className={styles.eventsList}>
                   {members.map((name, index) => (
-                    <div
-                      key={`${name}-${index}`}
-                      className={styles.eventItem}
-                    >
-                      <h3 className={styles.eventTitle}>
-                        {name}
-                      </h3>
+                    <div key={`${name}-${index}`} className={styles.eventItem}>
+                      <h3 className={styles.eventTitle}>{name}</h3>
                     </div>
                   ))}
                 </div>
-              )
-            )}
+              ))}
           </section>
         )}
 
         {/* Upcoming Events Section */}
         <section className={styles.sectionCard}>
           <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>
-              Upcoming Events
-            </h2>
+            <h2 className={styles.sectionTitle}>Upcoming Events</h2>
 
             {/* Display the active event count to organization admins */}
             {isOwner && (
               <span className={styles.eventCountTag}>
-                {upcomingEvents.filter(
-                  (event) => event.status === 'active'
-                ).length} active
+                {
+                  upcomingEvents.filter((event) => event.status === "active")
+                    .length
+                }{" "}
+                active
               </span>
             )}
           </div>
@@ -476,16 +452,14 @@ export default function OrganizationPage() {
               {upcomingEvents.map((event) => (
                 <div key={event.id} className={styles.eventItem}>
                   <div>
-                    <h3 className={styles.eventTitle}>
-                      {event.title}
-                    </h3>
+                    <h3 className={styles.eventTitle}>{event.title}</h3>
 
                     <p className={styles.eventMeta}>
                       {new Date(event.date).toLocaleString()}
 
                       {event.location && ` • ${event.location}`}
 
-                      {event.status === 'cancelled' && ' • Cancelled'}
+                      {event.status === "cancelled" && " • Cancelled"}
                     </p>
                   </div>
 
@@ -513,7 +487,6 @@ export default function OrganizationPage() {
             </div>
           )}
         </section>
-
       </div>
     </div>
   );
