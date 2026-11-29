@@ -31,7 +31,7 @@ function Footer() {
             <div className={styles.cell}>
                 <div className={styles.title}>Quick Links</div>
 
-                <Link to="/createclub" className={styles.link}>make a club</Link><br></br>
+                <Link to="/createclub" className={styles.link}>Make an Organization</Link><br></br>
             </div>
         </div>
     </div>
