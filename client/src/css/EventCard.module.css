@@ -111,51 +111,63 @@
 } 
 
 .cancelled .title {
-    font-size: 22px;
-    font-weight: 650;
-    text-decoration: none;
-    margin: 0;
-    padding: 0;
     color: grey;
 }
 
 .active .title {
+    color: rgb(0, 0, 0);
+}
+
+.title {
     font-size: 22px;
     font-weight: 650;
     text-decoration: none;
     margin: 0;
     padding: 0;
-    color: rgb(0, 0, 0);
+
+    overflow: hidden;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    line-clamp: 2;
 }
 
 .cancelled .organization {
-    font-size: 15px;
     color:grey;
-    margin: 0;
-    padding: 0;
-    text-decoration: none;
-    font-weight: 500;
 }
 
 .active .organization {
+    color:black;
+}
+
+.organization {
     font-size: 15px;
     color:black;
     margin: 0;
     padding: 0;
     text-decoration: none;
     font-weight: 500;
+
+    overflow: hidden;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    line-clamp: 2;
 }
 
 .cancelled p {
     color: grey;
-    font-size: 13px;
-    font-weight: 400;
-    margin:0;
-    padding: 0;
 }
 
 .active p {
     color: #363636;
+}
+
+p {
     font-size: 13px;
     font-weight: 400;
     margin:0;

@@ -19,6 +19,7 @@
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+  padding-right: 2%;
 }
 
 .searchInput,
@@ -72,6 +73,7 @@
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.2s;
+  margin-right: 2%;
 }
 
 .createClubBtn:hover {

@@ -22,10 +22,6 @@
     color: #ed1b2f;
 }
 
-.page {
-    padding-right: 2%;
-}
-
 .buttonRow {
     display: flex;
     gap: 10px;
