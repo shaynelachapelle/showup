@@ -5,3 +5,30 @@
     color: white;
     width: 100%;
 }
+
+.fourCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: 1rem;
+
+  justify-items: center;
+}
+
+.cell {
+    padding: 10px;
+}
+
+.title {
+    font-weight: 500;
+    font-size: 16px;
+
+    color: white;
+    text-decoration: none;
+}
+
+.link {
+    font-weight: 400;
+    font-size: 14px;
+    color: white;
+}
