@@ -1,6 +1,5 @@
 // Author: Grace Yuzwin, Shayne Lachapelle
 
-import './App.css'
 import {Routes, Route} from "react-router-dom"
 import ProtectedRoute from "./components/ProtectedRoute.jsx"
 import NavLayout from "./components/Nav-Layout.jsx"

@@ -1,7 +1,7 @@
 /* Author: Grace Yuzwin */
 
 .footer {
-    background-color: #ed1b2f;
+    background-color: var(--red);
     color: white;
     width: 100%;
 }

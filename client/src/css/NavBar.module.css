@@ -1,7 +1,7 @@
 /* Author: Grace Yuzwin */
 
 .navBar {
-    background-color: #ed1b2f;
+    background-color: var(--red);
     color: white;
     width: 100%;
     gap: 15px;
@@ -10,7 +10,7 @@
     align-items: center;
     justify-content: center;
 
-    font-size: 15px;
+    font-size: 0.95rem;
 }
 
 .navWrapper {
@@ -28,9 +28,9 @@
 }
 
 .postAnEvent {
-    background-color: rgb(207, 0, 0);
+    background-color: var(--red);
     padding:4px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-weight: 600;
 
     margin-right: 2%;
@@ -53,7 +53,7 @@
 
     color: white;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 0.95rem;
     font-weight: 400;
 
     flex-wrap: nowrap;
@@ -99,11 +99,11 @@
 .hamburger:hover {
     box-shadow: none;
 
-    background-color: #df182b;
+    background-color: var(--red);
 }
 
 .hamburger:active {
-    background-color: #ed1b2f;
+    background-color: var(--red);
 }
 
 
@@ -115,7 +115,7 @@
 
     width: 250px;
 
-    background-color: #ed1b2f;
+    background-color: var(--red);
 
     display: flex;
     flex-direction: column;
@@ -138,7 +138,7 @@
 }
 
 .hamburgerLink:hover {
-    background-color: #ff3549;
+    background-color: var(--red-dark);
 }
 
 
@@ -157,11 +157,11 @@
     padding-left: 10px;
 
     border: none;
-    color: rgb(75, 0, 0);
+    color: white;
 }
 
 .hamburgerLogout:hover {
-    background-color: #ed1b2f;
+    background-color: var(--red);
 }
 
 

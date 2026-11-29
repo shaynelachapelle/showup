@@ -76,7 +76,7 @@ function Register() {
         </div>
       )}
 
-      <button type="submit" disabled={submitting}>
+      <button type="submit" className={styles.submit} disabled={submitting}>
         Register
       </button>
 

@@ -1,6 +1,6 @@
 /* Author: Rachel Ha */
 .pageContainer {
-  background-color: #F0F2F5;
+  background-color: var(--bg);
   min-height: 100vh;
   padding: 2.5rem 1.5rem 5rem;
   box-sizing: border-box;
@@ -22,22 +22,22 @@
 }
 
 .backLink {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: #555555;
+  color: var(--text-muted);
   text-decoration: none;
   transition: color 0.18s ease;
 }
 
 .backLink:hover {
-  color: #ED1B2F;
+  color: var(--red);
 }
 
 /* Header Card */
 .headerCard {
-  background-color: #FFFFFF;
-  border-radius: 14px;
-  border-top: 5px solid #ED1B2F;
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
+  border-top: 5px solid var(--red);
   padding: 2rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
   display: flex;
@@ -49,25 +49,25 @@
 
 .orgName {
   margin: 0 0 0.35rem 0;
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #ED1B2F;
+  color: var(--red);
 }
 
 .eventTitle {
   margin: 0 0 0.4rem 0;
-  font-size: 1.9rem;
-  font-weight: 900;
-  color: #222222;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
   letter-spacing: -0.5px;
 }
 
 .eventMeta {
   margin: 0;
   font-size: 0.95rem;
-  color: #666666;
+  color: var(--text-muted);
 }
 
 /* Summary Stats */
@@ -78,9 +78,9 @@
 }
 
 .statBox {
-  background-color: #F9FAFB;
-  border: 1px solid #EAECEF;
-  border-radius: 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   padding: 0.85rem 1.2rem;
   min-width: 96px;
   text-align: center;
@@ -91,22 +91,22 @@
 
 .statNumber {
   font-size: 1.35rem;
-  font-weight: 900;
-  color: #222222;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .statLabel {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #777777;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 /* Roster Card */
 .rosterCard {
-  background-color: #FFFFFF;
-  border-radius: 14px;
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
   overflow: hidden;
 }
@@ -116,7 +116,7 @@
   display: flex;
   gap: 0.5rem;
   padding: 1.25rem 1.75rem;
-  border-bottom: 1px solid #EFEFEF;
+  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
 
@@ -128,25 +128,25 @@
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1.5px solid transparent;
-  background-color: #F3F4F6;
-  color: #555555;
-  font-size: 0.9rem;
+  background-color: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
 .tabBtn:hover {
-  background-color: #EAECEF;
-  color: #222222;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .tabBtnActive {
-  background-color: #FDE8EA;
-  color: #ED1B2F;
-  border-color: #ED1B2F;
+  background-color: var(--red-soft);
+  color: var(--red);
+  border-color: var(--red);
 }
 
 /* People List */
@@ -161,7 +161,7 @@
   align-items: center;
   gap: 1rem;
   padding: 1.25rem 1.75rem;
-  border-bottom: 1px solid #F2F2F2;
+  border-bottom: 1px solid var(--border);
   transition: background-color 0.15s ease;
 }
 
@@ -170,7 +170,7 @@
 }
 
 .personRow:hover {
-  background-color: #FAFAFA;
+  background-color: var(--bg);
 }
 
 .personInfo {
@@ -190,18 +190,18 @@
   align-items: center;
   justify-content: center;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .avatarMember {
-  background-color: #ED1B2F;
+  background-color: var(--red);
   color: #FFFFFF;
   box-shadow: 0 3px 8px rgba(237, 27, 47, 0.22);
 }
 
 .avatarGuest {
-  background-color: #E8ECEF;
-  color: #444444;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .nameLine {
@@ -214,35 +214,35 @@
 
 .personName {
   margin: 0;
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: #222222;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .personMeta {
   margin: 0;
-  font-size: 0.88rem;
-  color: #666666;
+  font-size: 0.95rem;
+  color: var(--text-muted);
   word-break: break-word;
 }
 
 /* Badges */
 .memberBadge,
 .rsvpBadge {
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-size: 0.8rem;
+  font-weight: 700;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .memberBadge {
-  background-color: #FDE8EA;
-  color: #ED1B2F;
+  background-color: var(--red-soft);
+  color: var(--red);
 }
 
 .rsvpBadge {
-  background-color: #E8F5E9;
-  color: #2E7D32;
+  background-color: var(--success-soft);
+  color: var(--success);
 }
 
 /* Row Actions (overrides global button CSS) */
@@ -259,44 +259,47 @@
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
-  border-radius: 7px;
-  font-size: 0.86rem;
-  font-weight: 700;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
 .checkInBtn {
-  background-color: #FFFFFF;
-  color: #ED1B2F;
-  border: 1.5px solid #ED1B2F;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
 }
 
 .checkInBtn:hover {
-  background-color: #ED1B2F;
+  background-color: var(--red);
   color: #FFFFFF;
 }
 
 .checkedInBtn {
-  background-color: #E8F5E9;
-  color: #2E7D32;
-  border: 1.5px solid #C8E6C9;
+  background-color: var(--success-soft);
+  color: var(--success);
+  border: 1.5px solid var(--success);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .checkedInBtn:hover {
-  background-color: #DCF0DE;
+  background-color: var(--success-soft);
 }
 
 .notRsvpdLabel {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #999999;
+  color: var(--text-faint);
 }
 
 .emptyState {
   padding: 3rem 1.5rem;
   text-align: center;
-  color: #777777;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 

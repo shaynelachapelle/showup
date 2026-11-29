@@ -6,9 +6,9 @@
 }
 
 .eventRow .title {
-    color:black;
-    font-weight: 600;
-    font-size: 30px;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.25rem;
     margin-bottom: 0px;
     min-width: 0;
 }
@@ -21,9 +21,9 @@
 
 .seeMore {
     text-decoration: none;
-    color: #ed1b2f;
+    color: var(--red);
     font-weight: 400;
-    font-size: 15px;
+    font-size: 0.95rem;
     white-space: nowrap;
     flex-shrink: 0;
 }
@@ -45,19 +45,19 @@
 }
 
 .emptyState {
-    color: rgb(131, 131, 131);
+    color: var(--text-muted);
     text-decoration: none;
     margin-left: 2rem;
 }
 
 @media (max-width: 768px) {
     .eventRow .title {
-        color:black;
-        font-weight: 600;
-        font-size: 20px;
+        color: var(--text);
+        font-weight: 700;
+        font-size: 1.25rem;
         margin-bottom: 0px;
     }
     .seeMore {
-        font-size: 13px;
+        font-size: 0.8rem;
     }
 }

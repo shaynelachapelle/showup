@@ -1,6 +1,6 @@
 /* Author: Grace Yuzwin, Rachel Ha */
 .pageContainer {
-  background-color: #F0F2F5;
+  background-color: var(--bg);
   min-height: 100vh;
   padding: 3rem 1.5rem 5rem;
   box-sizing: border-box;
@@ -18,20 +18,20 @@
 }
 
 .pageTitle {
-  font-size: 2.6rem;
-  font-weight: 900;
-  color: #222222;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
   margin: 0 0 0.4rem 0;
   letter-spacing: -1px;
 }
 
 .highlight {
-  color: #ED1B2F;
+  color: var(--red);
 }
 
 .pageSubtitle {
-  font-size: 1.05rem;
-  color: #666666;
+  font-size: 1rem;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -45,10 +45,10 @@
 
 /* Form Card */
 .formCard {
-  background-color: #FFFFFF;
-  border-radius: 14px;
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
   padding: 2.25rem;
-  border-top: 5px solid #ED1B2F;
+  border-top: 5px solid var(--red);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
@@ -61,7 +61,7 @@
   flex-direction: column;
   gap: 1.15rem;
   padding-bottom: 1.75rem;
-  border-bottom: 1px solid #EFEFEF;
+  border-bottom: 1px solid var(--border);
 }
 
 .sectionBlock:last-of-type {
@@ -70,11 +70,11 @@
 }
 
 .sectionHeading {
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #888888;
+  color: var(--text-faint);
   margin: 0;
 }
 
@@ -91,15 +91,15 @@
 }
 
 .label {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: #222222;
+  color: var(--text);
 }
 
 .optionalTag {
   font-weight: 400;
-  color: #888888;
-  font-size: 0.85rem;
+  color: var(--text-faint);
+  font-size: 0.8rem;
 }
 
 .input,
@@ -109,18 +109,18 @@
   padding: 11px 14px;
   font-size: 0.95rem;
   font-family: inherit;
-  color: #222222;
-  background-color: #F9FAFB;
-  border: 1.5px solid #E2E5E9;
-  border-radius: 8px;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #ED1B2F;
-  background-color: #FFFFFF;
+  border-color: var(--red);
+  background-color: var(--surface);
   box-shadow: 0 0 0 3px rgba(237, 27, 47, 0.12);
 }
 
@@ -131,7 +131,7 @@
 }
 
 .noSelect {
-  background-color: #9d9d9d;
+  background-color: var(--text-faint);
 }
 
 .noSelect:hover {
@@ -153,25 +153,25 @@
   align-items: center;
   justify-content: center;
   padding: 7px 14px;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #555555;
-  background-color: #F3F4F6;
+  color: var(--text-muted);
+  background-color: var(--bg);
   border: 1.5px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
 .categoryPill:hover {
-  background-color: #EAECEF;
-  color: #222222;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .categoryPillActive {
-  background-color: #FDE8EA;
-  color: #ED1B2F;
-  border-color: #ED1B2F;
+  background-color: var(--red-soft);
+  color: var(--red);
+  border-color: var(--red);
 }
 
 /* Form Action Buttons */
@@ -191,9 +191,9 @@
   align-items: center;
   justify-content: center;
   padding: 12px 26px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -202,52 +202,55 @@
     margin-bottom: 10px;
     font-size: 25px;
     background-color: transparent;
-    color: #979797;
+    color: var(--text-faint);
     width: auto;
     border: none;
     box-shadow: none;
+    padding: 0 4px;
+    line-height: 1;
 }
 
 .cancelBtn:hover {
-    color: #6a6a6a;
+    color: var(--text-muted);
     text-decoration: none;
     border: none;
     box-shadow: none;
 }
 
 .cancelBtn:active {
-    color:#3a3a3a;
+    color: var(--text);
     background-color: transparent;
 }
 
 .clearBtn {
-  background-color: #FFFFFF;
-  color: #555555;
-  border: 1.5px solid #DDDDDD;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
 }
 
 .clearBtn:hover {
-  color: #222222;
+  background-color: var(--bg);
+  border-color: var(--text-faint);
+  color: var(--text);
 }
 
 .clearBtn:active {
-    background-color: #e0e0e0;
+    background-color: var(--border);
 }
 
 .submitBtn {
-  background-color: #ED1B2F;
+  background-color: var(--red);
   color: #FFFFFF;
-  border: 1.5px solid #ED1B2F;
+  border: 1.5px solid var(--red);
 }
 
 .submitBtn:hover {
-  border-color: #C91425;
-  box-shadow: 0 6px 14px rgba(237, 27, 47, 0.25);
-  transform: translateY(-1px);
+  background-color: var(--red-dark);
+  border-color: var(--red-dark);
 }
 
 .submitBtn:active {
-    background-color: #C91425;
+    background-color: var(--red-dark);
 }
 
 .moneyInput {

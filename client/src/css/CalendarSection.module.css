@@ -1,8 +1,8 @@
 /* Author: Grace Yuzwin */
 
 .container {
-    background-color: white;
-    border-radius: 8px;
+    background-color: var(--surface);
+    border-radius: var(--radius-card);
 
     align-self: flex-start;
 
@@ -14,36 +14,40 @@
 }
 
 .title {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
 
     margin-bottom: 10px;
 }
 
 .text {
-    font-size: 14px;
+    font-size: 0.8rem;
     font-weight: 400;
 
     margin-bottom: 10px;
 }
 
 .addButton {
-    height: 30px;
+    height: 36px;
     width: 100%;
 
-    font-weight: 400;
-    font-size: 15px;
-    color: rgb(132, 132, 132);
-    border: 1px solid rgb(132, 132, 132);
-    background-color: transparent;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    background-color: var(--surface);
+    border-radius: var(--radius);
 }
 
 .addButton:hover {
-    border: 1px solid rgb(132, 132, 132);
+    border: 1px solid var(--text-faint);
+    background-color: var(--bg);
+    color: var(--text);
+    border-color: var(--text-faint);
 }
 
 .addButton:active {
-    background-color: rgb(233, 233, 233);
+    background-color: var(--bg);
 }
 
 @media (min-width: 800px) {

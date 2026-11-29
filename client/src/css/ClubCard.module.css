@@ -2,9 +2,9 @@
 .card {
   width: 175px;
   flex-shrink: 0; /* Prevents cards from squishing in a horizontal row */
-  background-color: #FFFFFF;
-  border: 1.5px solid #EAECEF;
-  border-radius: 12px;
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-card);
   padding: 1.25rem 1rem;
   margin-bottom: 1.25rem;
   box-sizing: border-box;
@@ -20,7 +20,7 @@
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: #ED1B2F;
+  border-color: var(--red);
   box-shadow: 0 8px 20px rgba(237, 27, 47, 0.12);
 }
 
@@ -43,10 +43,10 @@
 .avatarFallback {
   width: 100%;
   height: 100%;
-  background-color: #ED1B2F;
+  background-color: var(--red);
   color: #FFFFFF;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,9 +54,9 @@
 
 .clubName {
   margin: 0 0 0.5rem 0;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #222222;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
   line-height: 1.3;
   /* Keeps all cards the same height even with long club names */
   display: -webkit-box;
@@ -67,10 +67,10 @@
 
 .categoryBadge {
   margin-top: auto;
-  background-color: #FDE8EA;
-  color: #ED1B2F;
-  font-size: 0.72rem;
+  background-color: var(--red-soft);
+  color: var(--red);
+  font-size: 0.8rem;
   font-weight: 700;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }

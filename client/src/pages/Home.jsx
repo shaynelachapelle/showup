@@ -73,12 +73,12 @@ function Home() {
             />
 
             {/* ADDED: The third row: Your Clubs */}
-            <section style={{ marginTop: "2rem", paddingLeft: "2%", paddingRight: "1rem" }}>
-                <h2 style={{ fontSize: "30px", marginBottom: "0px" }}>Your Clubs</h2>
+            <section className={styles.clubsSection}>
+                <h2 className={styles.clubsTitle}>Your Clubs</h2>
                 {followedClubs.length === 0 ? (
                     <p>You haven't followed any clubs yet!</p>
                 ) : (
-                    <div style={{ display: "flex", gap: "1rem", overflowX: "auto", padding: "8px 4px 0.75rem" }}>
+                    <div className={styles.clubsRow}>
                         {followedClubs.map((club) => (
                             <ClubCard key={club._id || club.id} club={club} />
                         ))}

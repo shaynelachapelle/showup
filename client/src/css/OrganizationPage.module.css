@@ -1,6 +1,6 @@
 /* Author: Rachel Ha */
 .pageContainer {
-  background-color: #F0F2F5;
+  background-color: var(--bg);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -21,12 +21,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #FFFFFF;
-  border: 1px dashed #D0D5DD;
-  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
   padding: 0.75rem 1.25rem;
-  font-size: 0.9rem;
-  color: #555555;
+  font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
 .switchViewBtn {
@@ -34,24 +34,26 @@
   height: auto;
   flex: none;
   padding: 6px 14px;
-  background-color: #F3F4F6;
-  color: #222222;
-  border: 1px solid #D0D5DD;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 700;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .switchViewBtn:hover {
-  background-color: #E5E7EB;
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--text-faint);
 }
 
 /* Header Card */
 .headerCard {
-  background-color: #FFFFFF;
-  border-radius: 14px;
-  border-top: 5px solid #ED1B2F;
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
+  border-top: 5px solid var(--red);
   padding: 2rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
   display: flex;
@@ -71,10 +73,10 @@
   width: 82px;
   height: 82px;
   flex-shrink: 0;
-  background-color: #ED1B2F;
+  background-color: var(--red);
   color: #FFFFFF;
   font-size: 1.55rem;
-  font-weight: 900;
+  font-weight: 700;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -91,34 +93,34 @@
 .categoryBadge,
 .ownerBadge {
   display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.8rem;
+  font-weight: 700;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .categoryBadge {
-  background-color: #FDE8EA;
-  color: #ED1B2F;
+  background-color: var(--red-soft);
+  color: var(--red);
 }
 
 .ownerBadge {
-  background-color: #EEF2FF;
-  color: #3730A3;
+  background-color: var(--text);
+  color: white;
 }
 
 .clubName {
   margin: 0 0 0.3rem 0;
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: #222222;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
   letter-spacing: -0.5px;
 }
 
 .clubMeta {
   margin: 0;
   font-size: 0.95rem;
-  color: #666666;
+  color: var(--text-muted);
 }
 
 /* Header Action Buttons */
@@ -139,50 +141,81 @@
   align-items: center;
   justify-content: center;
   padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 0.92rem;
-  font-weight: 700;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.18s ease;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
 }
 
 .primaryBtn {
-  background-color: #ED1B2F;
-  color: #FFFFFF;
-  border: 1.5px solid #ED1B2F;
+  background-color: var(--red);
+  color: white;
+  border: 1.5px solid var(--red);
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .primaryBtn:hover {
-  background-color: #C91425;
-  border-color: #C91425;
+  background-color: var(--red-dark);
+  border-color: var(--red-dark);
+  color: white;
 }
 
 .secondaryBtn {
-  background-color: #FFFFFF;
-  color: #ED1B2F;
-  border: 1.5px solid #ED1B2F;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .secondaryBtn:hover {
-  background-color: #FDE8EA;
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--text-faint);
 }
 
 .followingBtn {
-  background-color: #F0F2F5;
-  color: #333333;
-  border: 1.5px solid #D0D5DD;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .followingBtn:hover {
-  border-color: #ED1B2F;
-  color: #ED1B2F;
+  border-color: var(--red);
+  color: var(--red);
 }
 
 /* Section Cards */
 .sectionCard {
-  background-color: #FFFFFF;
-  border-radius: 14px;
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
   padding: 2rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
 }
@@ -196,9 +229,9 @@
 
 .sectionTitle {
   margin: 0 0 1rem 0;
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #222222;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .sectionHeader .sectionTitle {
@@ -206,17 +239,17 @@
 }
 
 .eventCountTag {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #666666;
-  background-color: #F3F4F6;
+  color: var(--text-muted);
+  background-color: var(--bg);
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .description {
   margin: 0;
-  color: #444444;
+  color: var(--text);
   line-height: 1.65;
   font-size: 1rem;
 }
@@ -235,9 +268,9 @@
 }
 
 .label {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: #222222;
+  color: var(--text);
 }
 
 .input,
@@ -247,17 +280,17 @@
   padding: 10px 14px;
   font-size: 0.95rem;
   font-family: inherit;
-  color: #222222;
-  background-color: #F9FAFB;
-  border: 1.5px solid #E2E5E9;
-  border-radius: 8px;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #ED1B2F;
-  background-color: #FFFFFF;
+  border-color: var(--red);
+  background-color: var(--surface);
 }
 
 .editActions {
@@ -279,22 +312,22 @@
   flex-wrap: wrap;
   gap: 1rem;
   padding: 1.25rem;
-  background-color: #FAFAFA;
-  border: 1px solid #EAECEF;
-  border-radius: 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
 }
 
 .eventTitle {
   margin: 0 0 0.25rem 0;
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #222222;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .eventMeta {
   margin: 0;
-  font-size: 0.9rem;
-  color: #666666;
+  font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
 .eventActions {
@@ -306,37 +339,46 @@
 .viewEventBtn,
 .attendeesBtn {
   padding: 8px 15px;
-  border-radius: 7px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
   text-decoration: none;
   transition: all 0.18s ease;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
 }
 
 .viewEventBtn {
-  background-color: #FFFFFF;
-  color: #ED1B2F;
-  border: 1.5px solid #ED1B2F;
+  background-color: var(--red);
+  color: white;
+  border: 1.5px solid var(--red);
 }
 
 .viewEventBtn:hover {
-  background-color: #ED1B2F;
-  color: #FFFFFF;
+  background-color: var(--red-dark);
+  color: white;
+  border-color: var(--red-dark);
 }
 
 .attendeesBtn {
-  background-color: #F3F4F6;
-  color: #222222;
-  border: 1.5px solid #D0D5DD;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .attendeesBtn:hover {
-  background-color: #E5E7EB;
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--text-faint);
 }
 
 .emptyText {
   margin: 0;
-  color: #666666;
+  color: var(--text-muted);
 }
 
 /* Organization Logo */
