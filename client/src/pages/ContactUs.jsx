@@ -1,15 +1,29 @@
 // Author: Rachel Ha
 import { Link } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext.jsx";
+import { useGoBack } from "../helper-functions/navigation";
 import styles from "../css/ContactUs.module.css";
 
 export default function ContactUs() {
+  // Reached from the landing page (logged out) or the footer (logged in)
+  const { user } = useAuth();
+  const homePath = user ? "/home" : "/";
+  const goBack = useGoBack(homePath);
+
   return (
     <div className={styles.pageContainer}>
       <div className={styles.contentWrapper}>
-        {/* Back to Landing Page */}
+        {/* Back to the previous page */}
         <div className={styles.topBar}>
-          <Link to="/" className={styles.backLink}>
-            ← Back to Home
+          <Link
+            to={homePath}
+            className={styles.backLink}
+            onClick={(e) => {
+              e.preventDefault();
+              goBack();
+            }}
+          >
+            ← Back
           </Link>
         </div>
 

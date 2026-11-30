@@ -6,6 +6,7 @@ import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 //helper functions
 import { getFormattedDate, getFormattedTime } from "../helper-functions/dates"
 import { useRsvp } from "../helper-functions/rsvp"
+import { useGoBack } from "../helper-functions/navigation"
 
 // css styling
 import styles from "../css/EventPage.module.css"
@@ -41,8 +42,6 @@ function EventPage() {
             );
             // alert that it was cancelled successfully
             alert("Event cancelled successfully.");
-            // go to all events
-            navigate(`/events/${id}`);
             // reload to show cancelled
             window.location.reload();
 
@@ -81,8 +80,8 @@ function EventPage() {
             );
             // show it was deleted
             alert("Event deleted successfully.");
-            // go back to the all events page
-            navigate(`/organization/${event.organizationId}`);
+            // go back to where the event was opened from (the organization page if opened directly)
+            goBackAfterDelete();
 
         } catch (err) {
             // if there is an error, log it
@@ -101,18 +100,13 @@ function EventPage() {
         }
     };
 
-    // back button handler
-    const handleBack = () => {
-        if (window.history.length > 1) {
-            navigate(-1);
-        } else {
-            navigate("/explore");
-        }
-    };
+    // back button: previous page on Showup, or Explore if the event was opened directly
+    const handleBack = useGoBack("/explore");
 
     // GET event
     const [event, setEvent] = useState({});
     const [notFound, setNotFound] = useState(false);
+    const goBackAfterDelete = useGoBack(`/organization/${event.organizationId}`);
 
     useEffect(() => {
 

@@ -62,9 +62,9 @@ export default function CreateClub() {
       const res = await api.post("/api/orgs", payload);
 
       if (res?.organizationId) {
-        navigate(`/organization/${res.organizationId}`);
+        navigate(`/organization/${res.organizationId}`, { replace: true });
       } else {
-        navigate("/myorgs");
+        navigate("/myorgs", { replace: true });
       }
     } catch (err) {
       console.error(err);
