@@ -27,7 +27,7 @@ export default function Landing() {
       <div className={styles.contentWrapper}>
         <div className={styles.textSection}>
           <h1>CAMPUS <span className={styles.titleHighlight}>EVENTS</span></h1>
-          <h2>Only for students. Browse events near you.</h2>
+          <h2>Only for McGill students. Discover what's happening on campus.</h2>
           
           <div className={styles.authButtonsInline}>
             <button
