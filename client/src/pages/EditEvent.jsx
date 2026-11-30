@@ -186,15 +186,15 @@ function EditEvent() {
     if (loading) {
     return <div>Loading...</div>;
     }
-    // ensure there is form data before continuing
-    if (!formData) {
-    return <div>Loading...</div>;
-}
-
     // if the event is not found, go to home
     if (notFound) {
         return <Navigate to="/home" replace />;
     }
+
+    // ensure there is form data before continuing
+    if (!formData) {
+    return <div>Loading...</div>;
+}
 
     // check if the user is an admin of the org
     const isAdmin = adminOrganizations.some(

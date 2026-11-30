@@ -28,6 +28,7 @@ import PostEvent from './pages/PostEvent.jsx';
 import EventAttendees from './pages/EventAttendees.jsx';
 import EditEvent from './pages/EditEvent.jsx'
 import CreateClub from './pages/CreateClub.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 function App() {
   return (
@@ -55,6 +56,8 @@ function App() {
         <Route path="/events/:id/eventattendees" element={<EventAttendees />} />
         <Route path="/search" element={<SearchResults />} />
         <Route path="/events/:id/edit" element={<EditEvent />} />
+        {/* Any other address */}
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Route>
     </Routes>

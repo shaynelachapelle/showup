@@ -140,11 +140,6 @@ function EventPage() {
     // button appearance and action, plus the live attendee count
     const { status, attendeeCount, pending, toggleRsvp } = useRsvp(event);
 
-    // if the event was not found, return to home page
-    if(notFound) {
-        return (<Navigate to="/home" replace />)
-    }
-
     // GET orgs and the user is admin of
     const [adminOrganizations, setAdminOrganizations] = useState([]);
 
@@ -193,6 +188,11 @@ function EventPage() {
         (event.status === "cancelled") 
             ? true : false
 
+
+    // if the event was not found, return to home page
+    if(notFound) {
+        return (<Navigate to="/home" replace />)
+    }
 
     return (
         <div className={styles.page}>
