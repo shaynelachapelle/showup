@@ -269,7 +269,7 @@ export default function OrganizationPage() {
                 onClick={handleToggleEdit}
                 disabled={savingEdit}
               >
-                {isEditing ? "Cancel Edit" : "Edit Club"}
+                {isEditing ? "Cancel Edit" : "Edit Organization"}
               </button>
             )}
 

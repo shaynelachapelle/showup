@@ -82,7 +82,7 @@ function Home() {
             <section className={styles.clubRow}>
                 <div className={styles.title}>Followed Organizations</div>
                 {followedClubs.length === 0 ? (
-                    <p>You haven't followed any clubs yet!</p>
+                    <p>You haven't followed any organizations yet!</p>
                 ) : (
                     <div style={{ display: "flex", gap: "1rem", overflowX: "auto", padding: "8px 4px 0.75rem" }}>
                         {followedClubs.map((club) => (

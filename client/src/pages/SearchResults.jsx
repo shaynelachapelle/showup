@@ -163,15 +163,15 @@ function SearchResults() {
 
 
 
-                <div className={styles.heading}>Clubs:</div>
+                <div className={styles.heading}>Organizations:</div>
 
                 {/* If there are no events: return empty message */}
                 {/* If there are events: return the entire event section */}
 
                 {organizations.length === 0 ? (
                     <>
-                        <div className={styles.subheading}>No club matches found for: {query}</div>
-                        <Link to="/explore" className={styles.moreEvents}>Check out some other clubs here!</Link>
+                        <div className={styles.subheading}>No organization matches found for: {query}</div>
+                        <Link to="/explore" className={styles.moreEvents}>Check out some other organizations here!</Link>
                     </>
 
                 ) : (
