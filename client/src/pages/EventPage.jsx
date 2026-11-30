@@ -4,7 +4,7 @@
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 
 //helper functions
-import { getFormattedDate, getFormattedTime } from "../helper-functions/dates"
+import { getFormattedDate, getFormattedTime, formatShortDate } from "../helper-functions/dates"
 import { useRsvp } from "../helper-functions/rsvp"
 import { useGoBack } from "../helper-functions/navigation"
 
@@ -188,6 +188,35 @@ function EventPage() {
         return (<Navigate to="/home" replace />)
     }
 
+    // get the date and time lines
+
+    // start with them being just a date and time
+    let whenLine1 = `${formatShortDate(event.date)}`;
+    let whenLine2 = getFormattedTime(event.date);
+
+    // if there is an end 
+    if (event.end) {
+        const start = new Date(event.date);
+        const end = new Date(event.end);
+        const sameDay =
+
+        start.getFullYear() === end.getFullYear() &&
+        start.getMonth() === end.getMonth() &&
+        start.getDate() === end.getDate();
+
+        // if it is on the same day
+        if (sameDay) {
+            // just show the end time
+            whenLine2 = `${getFormattedTime(event.date)} to ${getFormattedTime(event.end)}`;
+        // if it is not on the same day
+        } else { 
+            // show both the day and time of the end date and start date
+            whenLine1 = `${formatShortDate(event.date)} at ${getFormattedTime(event.date)}`;
+            whenLine2 =`to ${formatShortDate(event.end)} at ${getFormattedTime(event.end)}`;
+        }
+    }
+
+
     return (
         <div className={styles.page}>
             <button
@@ -267,8 +296,14 @@ function EventPage() {
                         {/* left side */}
                         <div className={styles.item}>
                             <div className={styles.subheading}>WHEN</div>
-                            <div className={styles.text}>{getFormattedDate(event.date)}</div>
-                            <div className={styles.text}>{getFormattedTime(event.date)}</div>
+
+                            <div className={styles.text}>
+                                {whenLine1}
+                            </div>
+
+                            <div className={styles.text}>
+                                {whenLine2}
+                            </div>
                         </div>
 
                         {/* right side */}
