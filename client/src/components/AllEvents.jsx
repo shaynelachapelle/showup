@@ -10,7 +10,18 @@ import styles from "../css/AllEvents.module.css"
 import { useEffect, useState } from "react";
 import {api} from "../api/client"
 
+// functions that sort events into the day categories
+import { getEventCategory } from "../helper-functions/dates";
+
 function AllEvents() {
+    // filter opening
+    const [filters, setFilters] = useState(false);
+    // cost filter
+    const [costFilter, setCostFilter] = useState("all");
+    // date filter
+    const [dateFilter, setDateFilter] = useState("all");
+
+
 
     // GET call for every category
     const [athleticsEvents, setathleticsEvents] = useState([]);
@@ -161,17 +172,114 @@ function AllEvents() {
             linkTo: "/explore/Religion+and+Culture"
         },
     ]
+
+    // filter the events from the selections
+    const filteredCategories = categories.map(category => ({
+        ...category,
+        events: category.events.filter(event => {
+
+            const costMatch =
+                costFilter === "all" ||
+                (costFilter === "free" && event.cost === 0) ||
+                (costFilter === "paid" && event.cost > 0);
+
+            const eventCategory = getEventCategory(event.date);
+
+            const dateMatch =
+                dateFilter === "all" ||
+                (dateFilter === "today" && eventCategory === "today") ||
+                (dateFilter === "week" &&
+                    (eventCategory === "today" || eventCategory === "thisWeek"));
+
+            return costMatch && dateMatch;
+        })
+    }));
     
+    // see if there are any events in any categories 
+    const hasEvents = filteredCategories.some(
+        category => category.events.length > 0
+    );
     
     return (
-    <div>
         <div className={styles.page}>
+
             {/* title */}
             <div className={styles.title}>All Events</div>
 
+            {/* button row */}
+            <div 
+                className={styles.filterTag}
+                onClick={() => setFilters(!filters)}
+            >
+                Filters {filters ? "▲" : "▼"}
+            </div>
+
+            {filters &&
+                <div className={styles.filters}>
+
+                    {/* cost */}
+                    <div className={styles.buttonTag}>Cost:</div>
+                    <div className={styles.buttonRow}>
+                        <button 
+                            className={`${styles.button} ${
+                                costFilter === "all" ? styles.active : ""
+                            }`}
+                            onClick={() => setCostFilter("all")}
+                        >
+                            Any
+                        </button>
+                        <button 
+                            className={`${styles.button} ${
+                                costFilter === "free" ? styles.active : ""
+                            }`}
+                            onClick={() => setCostFilter("free")}
+                        >
+                            Free
+                        </button>
+                        <button 
+                            className={`${styles.button} ${
+                                costFilter === "paid" ? styles.active : ""
+                            }`}
+                            onClick={() => setCostFilter("paid")}
+                        >
+                            Paid
+                        </button>
+                    </div>
+
+                    {/* date */}
+                    <div className={styles.buttonTag}>Date:</div>
+                    <div className={styles.buttonRow}>
+                        <button 
+                            className={`${styles.button} ${
+                                dateFilter === "all" ? styles.active : ""
+                            }`}
+                            onClick={() => setDateFilter("all")}
+                        >
+                            Any
+                        </button>
+                        <button 
+                            className={`${styles.button} ${
+                                dateFilter === "today" ? styles.active : ""
+                            }`}
+                            onClick={() => setDateFilter("today")}
+                        >
+                            Today
+                        </button>
+                        <button 
+                            className={`${styles.button} ${
+                                dateFilter === "week" ? styles.active : ""
+                            }`}
+                            onClick={() => setDateFilter("week")}
+                        >
+                            This week
+                        </button>
+                    </div>
+                </div>
+            }
+
             {/* event rows */}
             {/* only show the categories with active events */}
-            {categories.map(category =>
+            {filteredCategories.map(category =>
                 category.events.length > 0 && (
                     <EventRow
                         key={category.title}
@@ -183,9 +291,15 @@ function AllEvents() {
                     />
                 )
             )}
+
+            {/* if no events match, show message */}
+            {!hasEvents && 
+                <div className={styles.empty}>
+                    No events match the selected filters.
+                </div>
+            }
             
         </div>
-    </div>
     );
 }
 

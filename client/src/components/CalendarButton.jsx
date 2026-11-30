@@ -33,7 +33,7 @@ function CalendarButton({ eventId }) {
                 className={styles.main}
                 onClick={() => setOpen(!open)}
             >
-                Add to Calendar ▼
+                Add to Calendar {open ? "▲" : "▼"}
             </button>
 
             {open && (
