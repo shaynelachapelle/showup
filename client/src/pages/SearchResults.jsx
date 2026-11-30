@@ -3,6 +3,7 @@
 // routing and other react imports
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParam } from "../helper-functions/navigation";
 
 // api
 import { api } from "../api/client";
@@ -16,7 +17,8 @@ import styles from "../css/SearchResults.module.css"
 
 function SearchResults() {
     // states for what shows on the search page
-    const [generalFilter, setGeneralFilter] = useState("all");
+    // tab and page numbers live in the address, so Back returns to them
+    const [generalFilter, setGeneralFilter] = useSearchParam("show", "all");
     
     // get the search params and get the query
     const [searchParams] = useSearchParams();
@@ -29,12 +31,14 @@ function SearchResults() {
 
     // event constants
     const [events, setEvents] = useState([]);
-    const [pageEvent, setPageEvent] = useState(1);
+    const [pageEventParam, setPageEvent] = useSearchParam("eventsPage", "1");
+    const pageEvent = Number(pageEventParam) || 1;
     const [totalPagesEvent, setTotalPagesEvent] = useState(1);
 
     // org constants
     const [organizations, setOrganizations] = useState([]);
-    const [pageOrganization, setPageOrganization] = useState(1);
+    const [pageOrganizationParam, setPageOrganization] = useSearchParam("orgsPage", "1");
+    const pageOrganization = Number(pageOrganizationParam) || 1;
     const [totalPagesOrganization, setTotalPagesOrganization] = useState(1);
 
     useEffect (() => {
@@ -71,14 +75,6 @@ function SearchResults() {
         loadResults();
 
     }, [query, pageEvent, pageOrganization])
-
-    // reset the pagination when a new search occurs
-    useEffect(() => {
-
-        setPageEvent(1);
-        setPageOrganization(1);
-
-    }, [query]);
 
     // if we are loading, return loading
     if (loading) {

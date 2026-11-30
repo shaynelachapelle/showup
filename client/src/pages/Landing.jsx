@@ -1,10 +1,15 @@
 // Author: Rachel Ha
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext.jsx';
 import styles from '../css/Landing.module.css';
 import martyImage from '../assets/alpha_marty.jpg';
 
 export default function Landing() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+
+  // Logged-in users go straight to their home page
+  if (user) return <Navigate to="/home" replace />;
 
   return (
     <div className={styles.landingContainer}>

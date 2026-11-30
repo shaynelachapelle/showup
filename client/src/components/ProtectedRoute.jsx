@@ -10,7 +10,7 @@ export default function ProtectedRoute() {
   if (user === undefined) return null; // still checking the login cookie
   if (user === null) {
     // Remember where they were going, so the login page can send them back afterwards.
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search + location.hash }} />;
   }
   return <Outlet />;
 }

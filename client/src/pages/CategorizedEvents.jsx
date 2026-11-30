@@ -2,7 +2,7 @@
 
 // router imports
 import { Link, useParams, Navigate } from "react-router-dom";
-import { useGoBack } from "../helper-functions/navigation";
+import { useGoBack, useSearchParam } from "../helper-functions/navigation";
 
 // css styling
 import styles from "../css/CategorizedEvents.module.css"
@@ -40,7 +40,9 @@ function CategorizedEvents() {
 
     // GET and pagnation
     const [events, setEvents] = useState([]);
-    const [page, setPage] = useState(1);
+    // page number lives in the address (?page=2), so Back returns to the same page
+    const [pageParam, setPage] = useSearchParam("page", "1");
+    const page = Number(pageParam) || 1;
     const [totalPages, setTotalPages] = useState(1);
 
     // GET call
