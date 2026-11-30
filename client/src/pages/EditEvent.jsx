@@ -67,15 +67,56 @@ function EditEvent() {
             return;
         }
 
+        // calculate the date string
+        const start = new Date(
+            `${formData.date}T${formData.time}`
+        );
+
+        let end = null;
+
+        // if there is an end date or time, ensure there are both and save them
+        if (formData.endDate || formData.endTime) {
+
+            if (!formData.endDate || !formData.endTime) {
+                alert("Please provide both an end date and end time.");
+                return;
+            }
+
+            end = new Date(
+                `${formData.endDate}T${formData.endTime}`
+            );
+
+            if (
+                Number.isNaN(end.getTime()) ||
+                end <= start
+            ) {
+                alert(
+                    "End time must be after the start time."
+                );
+                return;
+            }
+        }
+
+        // if they tried to remove the end date and time, don't allow it
+        if (
+            originalForm.endDate &&
+            originalForm.endTime &&
+            !formData.endDate &&
+            !formData.endTime
+        ) {
+            alert(
+            "End date and time are only optional if they were not initially given. Please enter an end date and time."
+            );
+            return;
+        }
+
         // build the payload
         const payload = {
             title: formData.title,
 
             description: formData.description,
 
-            date: new Date(
-                `${formData.date}T${formData.time}`
-            ).toISOString(),
+            date: start.toISOString(),
 
             cost: parseFloat(formData.cost),
 
@@ -88,6 +129,12 @@ function EditEvent() {
 
             image: formData.imageUrl
         };
+
+        // add end to the payload if it exists
+        payload.end =
+            end === null
+                ? null
+                : end.toISOString();
 
         try {
             // API call
@@ -102,7 +149,6 @@ function EditEvent() {
             // if there is an error, log it and alert it
             console.error(err);
             alert(err.message);
-
         }
 
     };
@@ -149,6 +195,9 @@ function EditEvent() {
                 // and handleSubmit reads them back as local time.
                 const start = new Date(eventData.date);
                 const pad = (n) => String(n).padStart(2, "0");
+                const end = eventData.end
+                    ? new Date(eventData.end)
+                    : null;
 
                 // we now have the event data
                 const initialForm = {
@@ -157,8 +206,18 @@ function EditEvent() {
                     category: eventData.category,
                     capacity: eventData.capacity ?? "",
                     cost: eventData.cost,
+
                     date: `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`,
                     time: `${pad(start.getHours())}:${pad(start.getMinutes())}`,
+
+                    endDate: end
+                        ? `${end.getFullYear()}-${pad(end.getMonth() + 1)}-${pad(end.getDate())}`
+                        : "",
+
+                    endTime: end
+                        ? `${pad(end.getHours())}:${pad(end.getMinutes())}`
+                        : "",
+
                     location: eventData.location,
                     imageUrl: eventData.image ?? "",
                     description: eventData.description,
@@ -281,7 +340,13 @@ function EditEvent() {
                     <div className={styles.twoColRow}>
                         <div className={styles.fieldGroup}>
                         <label htmlFor="endDate" className={styles.label}>
-                            End Date <span className={styles.optionalTag}>(Optional)</span>
+                            End Date
+                            {/* only show optional tag if it is optional */}
+                                {!originalForm?.endDate && (
+                                    <span className={styles.optionalTag}>
+                                    (Optional)
+                                </span>
+                            )}
                         </label>
                         <input
                             id="endDate"
@@ -295,7 +360,13 @@ function EditEvent() {
 
                         <div className={styles.fieldGroup}>
                         <label htmlFor="endTime" className={styles.label}>
-                            End Time <span className={styles.optionalTag}>(Optional)</span>
+                            End Time
+                            {/* only show optional tag if it is optional */}
+                            {!originalForm?.endDate && (
+                                <span className={styles.optionalTag}>
+                                    (Optional)
+                                </span>
+                            )}
                         </label>
                         <input
                             id="endTime"

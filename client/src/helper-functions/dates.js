@@ -5,6 +5,19 @@ export function parseEventDate(dateString) {
     return new Date(dateString);
 }
 
+// gotting the short day and month
+export function formatShortDate(dateString) {
+    return new Date(dateString).toLocaleDateString(
+        "en-CA",
+        {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        }
+    );
+};
+
 // getting the short month abbreviation
 export function getMonthAbbreviation(dateString) {
     return parseEventDate(dateString)
