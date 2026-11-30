@@ -4,7 +4,7 @@
 import styles from "../css/NavBar.module.css"
 
 // needed for routing
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useState } from "react";
 
 // components
@@ -15,7 +15,11 @@ import Logo from "../components/Logo-Image"
 function NavBar() {
 
     {/* track the state of the menu button */}
-    const [menuOpen, setMenuOpen] = useState(false);
+    {/* the menu stays open only on the page it was opened on, so any navigation closes it */}
+    const location = useLocation();
+    const [openOnPage, setOpenOnPage] = useState(null);
+    const menuOpen = openOnPage === location.key;
+    const setMenuOpen = (open) => setOpenOnPage(open ? location.key : null);
 
 
     return (

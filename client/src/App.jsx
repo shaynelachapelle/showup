@@ -5,6 +5,8 @@ import {Routes, Route} from "react-router-dom"
 import ProtectedRoute from "./components/ProtectedRoute.jsx"
 import NavLayout from "./components/Nav-Layout.jsx"
 import LogoLayout from "./components/Logo-Layout.jsx"
+import OptionalNavLayout from "./components/Optional-Nav-Layout.jsx"
+import ScrollToTop from "./components/ScrollToTop.jsx"
 
 // Pages w/o NavBar and Footer
 import Landing from './pages/Landing.jsx';
@@ -32,9 +34,15 @@ import NotFound from './pages/NotFound.jsx';
 
 function App() {
   return (
+    <>
+    <ScrollToTop />
     <Routes>
       <Route path="/" element={<Landing />} />
+
+    {/* Nav bar and footer only when logged in */}
+    <Route element={<OptionalNavLayout />}>
       <Route path="/contactus" element={<ContactUs />} />
+    </Route>
 
     <Route element={<LogoLayout />}>
       <Route path="/login" element={<Login />} />
@@ -61,6 +69,7 @@ function App() {
       </Route>
     </Route>
     </Routes>
+    </>
   )
 }
 

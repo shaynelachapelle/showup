@@ -7,13 +7,13 @@ import AllClubs from "../components/AllClubs";
 // css styles
 import styles from "../css/Explore.module.css"
 
-// for api
-import { useState } from "react";
+// keeps the selected tab in the address, so Back returns to it
+import { useSearchParam } from "../helper-functions/navigation";
 
 function Explore() {
 
     // states for what shows on the explore page
-    const [filter, setFilter] = useState("all");
+    const [filter, setFilter] = useSearchParam("show", "all");
     
     
     return (
@@ -36,9 +36,9 @@ function Explore() {
                 </button>
                 <button 
                     className={`${styles.button} ${
-                        filter === "clubs" ? styles.active : ""
+                        filter === "organizations" ? styles.active : ""
                     }`}
-                    onClick={() => setFilter("clubs")}
+                    onClick={() => setFilter("organizations")}
                 >
                     Organizations
                 </button>
@@ -59,7 +59,7 @@ function Explore() {
 
             {/* All Events section */}
             {/* Do not show when filter is on events */}
-            {filter !== "clubs" && <AllEvents />}
+            {filter !== "organizations" && <AllEvents />}
             
         </div>
     </div>
