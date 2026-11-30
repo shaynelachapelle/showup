@@ -506,7 +506,7 @@ router.post('/', async (req, res, next) => {
     // Verify that the logged-in user administers the selected club.
     if (!organization.admins.some(id => id.equals(userId))) {
       return res.status(403).json({
-        error: 'Only administrators of this club can create events for it.'
+        error: 'Only administrators of this organization can create events for it.'
       });
     }
 
@@ -582,7 +582,7 @@ router.get('/:eventId/attendees', async (req, res, next) => {
 
     if (!organization) {
       return res.status(403).json({
-        error: 'Only club administrators can view attendees.'
+        error: 'Only organization administrators can view attendees.'
       });
     }
 
@@ -636,7 +636,7 @@ router.patch('/:eventId', async (req, res, next) => {
 
     if (!organization) {
       return res.status(403).json({
-        error: 'Only club administrators can edit this event.'
+        error: 'Only organization administrators can edit this event.'
       });
     }
 
@@ -792,7 +792,7 @@ router.post('/:eventId/cancel', async (req, res, next) => {
 
     if (!organization) {
       return res.status(403).json({
-        error: 'Only club administrators can cancel this event.'
+        error: 'Only organization administrators can cancel this event.'
       });
     }
 
@@ -843,7 +843,7 @@ router.delete('/:eventId', async (req, res, next) => {
 
     if (!organization) {
       return res.status(403).json({
-        error: 'Only club administrators can delete this event.'
+        error: 'Only organization administrators can delete this event.'
       });
     }
 

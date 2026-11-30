@@ -299,7 +299,7 @@ export default function PostEvent() {
             Post an <span className={styles.highlight}>Event</span>
           </h1>
           <p className={styles.pageSubtitle}>
-            Create a listing for your club and preview how it will appear to McGill students.
+            Create a listing for your organization and preview how it will appear to McGill students.
           </p>
         </header>
 
@@ -327,7 +327,7 @@ export default function PostEvent() {
               {/* Display the organization hosting this event */}
               <div className={styles.fieldGroup}>
                 <label htmlFor="organization" className={styles.label}>
-                  Hosting Club
+                  Hosting Organization
                 </label>
 
                 <input

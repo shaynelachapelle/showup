@@ -18,7 +18,7 @@ export default function ContactUs() {
           <span className={styles.badge}>Showup Support</span>
           <h1 className={styles.title}>Contact Us</h1>
           <p className={styles.subtitle}>
-            Have a question about your student account, setting up a club page, or using Showup? Reach out to our team below.
+            Have a question about your student account, setting up an organization page, or using Showup? Reach out to our team below.
           </p>
         </header>
 
@@ -37,9 +37,9 @@ export default function ContactUs() {
 
           <div className={styles.infoCard}>
             <div className={styles.iconCircle}>🏛</div>
-            <h2 className={styles.cardTitle}>Club &amp; Organizer Support</h2>
+            <h2 className={styles.cardTitle}>Organization Support</h2>
             <p className={styles.cardText}>
-              Questions about managing your club page, verifying an official campus group, or hosting events?
+              Questions about managing your organization page, verifying an official campus group, or hosting events?
             </p>
             <a href="mailto:clubs@showupmcgill.ca" className={styles.contactLink}>
               clubs@showupmcgill.ca

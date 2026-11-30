@@ -318,7 +318,7 @@ router.get('/:id/members', async (req, res, next) => {
 
     if (!isAdmin) {
       return res.status(403).json({
-        error: 'Only club administrators can view followers.'
+        error: 'Only organization administrators can view followers.'
       });
     }
 
@@ -534,7 +534,7 @@ router.patch('/:orgId', async (req, res, next) => {
 
     if (!organization.admins.some(id => id.equals(userId))) {
       return res.status(403).json({
-        error: 'Only club administrators can edit this organization.'
+        error: 'Only organization administrators can edit this organization.'
       });
     }
 
