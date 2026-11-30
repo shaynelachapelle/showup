@@ -36,11 +36,6 @@ function CategorizedEvents() {
         "Political and Social Activism",
         "Religion and Culture"
     ]
-    // if the category is not valid, send back to allevents page
-    if (!validCategories.includes(formatted)) {
-        return <Navigate to="/explore" replace/>
-    }
-
     // back button handler
     const handleBack = () => {
         if (window.history.length > 1) {
@@ -57,6 +52,8 @@ function CategorizedEvents() {
 
     // GET call
     useEffect(() => {
+        // an invalid category is redirected below, so do not fetch it
+        if (!validCategories.includes(formatted)) return;
 
         async function loadEvents() {
 
@@ -80,6 +77,11 @@ function CategorizedEvents() {
 
     }, [formatted, page]);
     
+
+    // if the category is not valid, send back to allevents page
+    if (!validCategories.includes(formatted)) {
+        return <Navigate to="/explore" replace/>
+    }
 
     // if we get no events in a category
     if (events.length === 0) {

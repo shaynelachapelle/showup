@@ -1,0 +1,31 @@
+/* Author: Shayne Lachapelle */
+.page {
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+.text {
+  margin: 0 0 1.5rem;
+  color: #666666;
+}
+
+.homeLink {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 8px;
+  background-color: #ED1B2F;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.homeLink:hover {
+  background-color: #C91425;
+}
