@@ -68,7 +68,7 @@ export default function CreateClub() {
       }
     } catch (err) {
       console.error(err);
-      setError(err.message || "Could not create club. Please try again.");
+      setError(err.message || "Could not create organization. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -79,16 +79,16 @@ export default function CreateClub() {
       <div className={styles.contentWrapper}>
         <div className={styles.topBar}>
           <Link to="/explore" className={styles.backLink}>
-            ← Back to Events &amp; Clubs
+            ← Back to Events &amp; Organizations
           </Link>
         </div>
 
         <div className={styles.formCard}>
           <header className={styles.header}>
             <span className={styles.badge}>Student Organizations</span>
-            <h1 className={styles.title}>Create a Club</h1>
+            <h1 className={styles.title}>Create an Organization</h1>
             <p className={styles.subtitle}>
-              Start a new club page on Showup to share your group and host campus events.
+              Start a new organization page on Showup to share your group and host campus events.
             </p>
           </header>
 
@@ -98,7 +98,7 @@ export default function CreateClub() {
             {/* Club Name */}
             <div className={styles.fieldGroup}>
               <label htmlFor="name" className={styles.label}>
-                Club Name <span className={styles.required}>*</span>
+                Organization Name <span className={styles.required}>*</span>
               </label>
               <input
                 id="name"
@@ -143,7 +143,7 @@ export default function CreateClub() {
                 name="description"
                 rows="4"
                 required
-                placeholder="Tell students what your club is about, what events you host, and how to get involved..."
+                placeholder="Tell students what your organization is about, what events you host, and how to get involved..."
                 value={formData.description}
                 onChange={handleChange}
                 className={styles.textarea}
@@ -153,13 +153,13 @@ export default function CreateClub() {
             {/* Optional Image URL */}
             <div className={styles.fieldGroup}>
               <label htmlFor="image" className={styles.label}>
-                Club Logo / Banner Image URL <span className={styles.optional}>(optional)</span>
+                Organization Logo / Banner Image URL <span className={styles.optional}>(optional)</span>
               </label>
               <input
                 id="image"
                 name="image"
                 type="url"
-                placeholder="https://example.com/club-logo.png"
+                placeholder="https://example.com/organization-logo.png"
                 value={formData.image}
                 onChange={handleChange}
                 className={styles.input}
@@ -168,7 +168,7 @@ export default function CreateClub() {
                 <div className={styles.previewBox}>
                   <img
                     src={formData.image.trim()}
-                    alt="Club preview"
+                    alt="Organization preview"
                     className={styles.previewImg}
                     onError={() => setImageError(true)}
                   />
@@ -186,7 +186,7 @@ export default function CreateClub() {
                 disabled={submitting}
                 className={styles.submitBtn}
               >
-                {submitting ? "Creating Club..." : "Create Club"}
+                {submitting ? "Creating Organization..." : "Create Organization"}
               </button>
             </div>
           </form>

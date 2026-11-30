@@ -1,6 +1,6 @@
 // Author: Rachel Ha
-import { Link } from 'react-router-dom';
-import styles from '../css/ContactUs.module.css';
+import { Link } from "react-router-dom";
+import styles from "../css/ContactUs.module.css";
 
 export default function ContactUs() {
   return (
@@ -18,7 +18,8 @@ export default function ContactUs() {
           <span className={styles.badge}>Showup Support</span>
           <h1 className={styles.title}>Contact Us</h1>
           <p className={styles.subtitle}>
-            Have a question about your student account, setting up a club page, or using Showup? Reach out to our team below.
+            Have a question about your student account, setting up an
+            organization page, or using Showup? Reach out to our team below.
           </p>
         </header>
 
@@ -26,23 +27,33 @@ export default function ContactUs() {
         <div className={styles.cardsGrid}>
           <div className={styles.infoCard}>
             <div className={styles.iconCircle}>✉</div>
-            <h2 className={styles.cardTitle}>Account &amp; Technical Support</h2>
+            <h2 className={styles.cardTitle}>
+              Account &amp; Technical Support
+            </h2>
             <p className={styles.cardText}>
-              Need help logging in with your McGill email, reporting a bug, or flagging a post?
+              Need help logging in with your McGill email, reporting a bug, or
+              flagging a post?
             </p>
-            <a href="mailto:support@showupmcgill.ca" className={styles.contactLink}>
-              support@showupmcgill.ca
+            <a
+              href="mailto:shayne.lachapelle@mail.mcgill.ca"
+              className={styles.contactLink}
+            >
+              shayne.lachapelle@mail.mcgill.ca
             </a>
           </div>
 
           <div className={styles.infoCard}>
             <div className={styles.iconCircle}>🏛</div>
-            <h2 className={styles.cardTitle}>Club &amp; Organizer Support</h2>
+            <h2 className={styles.cardTitle}>Organization Support</h2>
             <p className={styles.cardText}>
-              Questions about managing your club page, verifying an official campus group, or hosting events?
+              Questions about managing your organization page, verifying an
+              official campus group, or hosting events?
             </p>
-            <a href="mailto:clubs@showupmcgill.ca" className={styles.contactLink}>
-              clubs@showupmcgill.ca
+            <a
+              href="mailto:rachel.ha@mail.mcgill.ca"
+              className={styles.contactLink}
+            >
+              rachel.ha@mail.mcgill.ca
             </a>
           </div>
         </div>

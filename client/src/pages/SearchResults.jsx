@@ -198,8 +198,8 @@ function SearchResults() {
 
             {/* organization section */}
 
-            {/* If there are no events: return empty message */}
-            {/* If there are events: return the entire event section */}
+            {/* If there are no organizations: return empty message */}
+            {/* If there are organizations: return the entire organization section */}
 
             {generalFilter !== "events" && organizations.length === 0 && 
                 <>

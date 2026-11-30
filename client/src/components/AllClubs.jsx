@@ -49,7 +49,7 @@ export default function AllClubs() {
                 setClubs(allClubs);
             } catch (err) {
                 console.error(err);
-                setError("Unable to load clubs.");
+                setError("Unable to load organizations.");
             } finally {
                 setLoading(false);
             }
@@ -71,7 +71,7 @@ export default function AllClubs() {
                 <h2 className={styles.clubsTitle}>All Organizations</h2>
 
                 <Link to="/createclub" className={styles.createClubBtn}>
-                    + Make an Organization
+                    + Create an Organization
                 </Link>
             </div>
 
@@ -97,11 +97,11 @@ export default function AllClubs() {
 
             {/* Show loading, error, empty state, or club cards */}
             {loading ? (
-                <p className={styles.emptyClubs}>Loading clubs...</p>
+                <p className={styles.emptyClubs}>Loading organizations...</p>
             ) : error ? (
                 <p className={styles.emptyClubs}>{error}</p>
             ) : filteredClubs.length === 0 ? (
-                <p className={styles.emptyClubs}>No clubs match your search.</p>
+                <p className={styles.emptyClubs}>No organizations match your search.</p>
             ) : (
                 <div className={styles.clubsGrid}>
                     {filteredClubs.map((club) => (
