@@ -12,13 +12,15 @@ import { useEffect, useState } from "react";
 import { api } from "../api/client"
 
 // needed router imports
-import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
+import { useGoBack } from "../helper-functions/navigation";
 
 
 function EditEvent() {
     const { id } = useParams();
 
-    const navigate = useNavigate();
+    // Save and ✖ return to the event page without leaving the edit page in history
+    const goBackToEvent = useGoBack(`/events/${id}`);
 
     const [originalForm, setOriginalForm] = useState(null);
     const [formData, setFormData] = useState(null);
@@ -93,8 +95,8 @@ function EditEvent() {
                 `/api/events/${id}`,
                 payload
             );
-            // navigate back to the event page
-            navigate(`/events/${id}`);
+            // go back to the event page
+            goBackToEvent();
 
         } catch (err) {
             // if there is an error, log it and alert it
@@ -127,7 +129,7 @@ function EditEvent() {
         if (!confirmed) {
             return;
         }
-        navigate(`/events/${id}`)
+        goBackToEvent();
     }
 
     // GET event and org admins

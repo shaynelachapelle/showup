@@ -1,11 +1,14 @@
 // Author: Rachel Ha, Adam Ahmed
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { useGoBack } from '../helper-functions/navigation';
 import { api } from '../api/client';
 import styles from '../css/EventAttendees.module.css';
 
 export default function EventAttendees() {
   const { id } = useParams();
+  // Back returns to wherever this page was opened from (event page or organization page)
+  const goBack = useGoBack(`/events/${id}`);
 
   // Event information and attendee names returned by the backend
   const [event, setEvent] = useState(null);
@@ -72,10 +75,14 @@ export default function EventAttendees() {
         {/* Back Link */}
         <div className={styles.topBar}>
           <Link
-            to={id ? `/events/${id}` : '/explore'}
+            to={`/events/${id}`}
             className={styles.backLink}
+            onClick={(e) => {
+              e.preventDefault();
+              goBack();
+            }}
           >
-            ← Back to Event
+            ← Back
           </Link>
         </div>
 

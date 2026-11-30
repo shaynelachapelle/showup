@@ -1,7 +1,8 @@
 // Author: Grace Yuzwin
 
 // router imports
-import { Link, useParams, Navigate, useNavigate } from "react-router-dom";
+import { Link, useParams, Navigate } from "react-router-dom";
+import { useGoBack } from "../helper-functions/navigation";
 
 // css styling
 import styles from "../css/CategorizedEvents.module.css"
@@ -17,8 +18,6 @@ import {api} from "../api/client"
 function CategorizedEvents() {
     // get the requested category
     const { category } = useParams();
-
-    const navigate = useNavigate();
 
     // tranform into passable parameter
     const formatted = category.replace(/\+/g, " ")
@@ -36,14 +35,8 @@ function CategorizedEvents() {
         "Political and Social Activism",
         "Religion and Culture"
     ]
-    // back button handler
-    const handleBack = () => {
-        if (window.history.length > 1) {
-            navigate(-1);
-        } else {
-            navigate("/explore");
-        }
-    };
+    // back button: previous page on Showup, or Explore if this page was opened directly
+    const handleBack = useGoBack("/explore");
 
     // GET and pagnation
     const [events, setEvents] = useState([]);
