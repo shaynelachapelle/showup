@@ -8,7 +8,7 @@ if (!process.env.JWT_SECRET) {
 }
 
 export const TOKEN_COOKIE = "token";
-const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+const MAX_AGE_MS = 24 * 60 * 60 * 1000; // 1 day
 
 // httpOnly: page JavaScript can't read the cookie, so an XSS bug can't steal the login.
 // sameSite 'lax': the browser won't send it on cross-site form posts (basic CSRF protection).
