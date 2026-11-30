@@ -35,28 +35,64 @@
     flex: 1;
 }
 
+.filterTag {
+    background-color: transparent;
+    border: 1px solid rgb(175, 175, 175);
+    border-radius: 25px;
+
+    margin-top: 10px;
+
+    width: 80px;
+
+    text-align: center;
+}
+
+.filterTag:hover {
+    cursor: pointer;
+    background-color: rgb(206, 206, 206);
+}
+
+.filterTag:active {
+    background-color: rgb(179, 179, 179);
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+
+    padding-bottom: 20px;
+    border: 1px solid rgb(214, 214, 214);
+
+    width: 350px;
+    border-radius: 10px;
+}
+
 .buttonRow {
     display: flex;
     gap: 10px;
     align-items: center;
+    margin-left: 2%;
 }
 
 .buttonTag {
-    font-weight: 400;
-    font-size: 13px;
-    color: rgb(89, 89, 89);
-    margin-top: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    color: rgb(48, 48, 48);
+    margin-top: 10px;
+    margin-left: 2%;
 
     height: auto;
 }
 
 .button, .active {
     width: auto;
-    height: 40px;
-    margin-top: 20px;
-
-    padding-left: 20px;
-    padding-right: 20px;
+    height: 30px;
+    margin-top: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: nowrap;
 
     border-radius: 25px;
 
@@ -66,14 +102,34 @@
 .button {
     background-color: transparent;
     border: 1px solid rgb(175, 175, 175);
-    color: black;
+
+    color: rgb(37, 37, 37);
+    font-size: 14px;
+    font-weight: 450;
 }
 
 .active {
-    background-color: #ed1b30;
-    border: 1px solid #ed1b30;
-
+    border: 1px solid #ed1b2f;
+    background-color: #ed1b2f;
     color: white;
+}
+
+.button:hover, .active:hover {
+    border: 1px solid rgb(175, 175, 175);;
+}
+
+.button:active, .active:active {
+    background-color: #ae1323;
+}
+
+.empty {
+    margin-left: 4%;
+    margin-top: 2%;
+}
+
+.divider {
+    border-bottom: 1px solid #e4e4e4;
+    width: 290px;
 }
 
 @media (min-width: 800px) {

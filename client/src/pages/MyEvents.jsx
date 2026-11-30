@@ -16,8 +16,12 @@ import {api} from "../api/client"
 
 
 function MyEvents() {
+    // general filter
+    const [filters, setFilters] = useState(false);
     // states for event loading
-    const [filter, setFilter] = useState("All");
+    const [filterEvent, setFilterEvent] = useState("All");
+    const [costFilter, setCostFilter] = useState("all");
+
 
     // GET call
     const [events, setEvents] = useState([]);
@@ -38,7 +42,7 @@ function MyEvents() {
     useEffect (() => {
         loadEvents();
     }
-    , [filter]);
+    , [filterEvent]);
 
     // default use all events
     let todayEvents = events.filter(
@@ -54,7 +58,7 @@ function MyEvents() {
     );
 
     // check filter to see if we want only RSVP'd events that are not cancelled
-    if (filter === "RSVP") {
+    if (filterEvent === "RSVP") {
 
         todayEvents = todayEvents.filter(
             event => (event.isRsvped && (event.status !== "cancelled"))
@@ -68,7 +72,7 @@ function MyEvents() {
             event => (event.isRsvped && (event.status !== "cancelled"))
         );
     // then all not RSVP'd
-    } else if ((filter === "not RSVP")) {
+    } else if ((filterEvent === "not RSVP")) {
         todayEvents = todayEvents.filter(
             event => (!(event.isRsvped) && event.can_rsvp)
         );
@@ -79,6 +83,35 @@ function MyEvents() {
 
         laterEvents = laterEvents.filter(
             event => (!(event.isRsvped) && event.can_rsvp) 
+        );
+    }
+
+    // is the filter says free
+    if (costFilter === "free") {
+        todayEvents = todayEvents.filter(
+            event => event.cost === 0
+        );
+
+        thisWeekEvents = thisWeekEvents.filter(
+            event => event.cost === 0
+        );
+
+        laterEvents = laterEvents.filter(
+            event => event.cost === 0
+        );
+    }
+    // if the filter says paid
+    else if (costFilter === "paid") {
+        todayEvents = todayEvents.filter(
+            event => event.cost > 0
+        );
+
+        thisWeekEvents = thisWeekEvents.filter(
+            event => event.cost > 0
+        );
+
+        laterEvents = laterEvents.filter(
+            event => event.cost > 0
         );
     }
 
@@ -93,33 +126,79 @@ function MyEvents() {
                 <CalendarSection />
 
                 <div className={styles.eventContainer}>
-                    <div className={styles.buttonRow}>
-                        <div className={styles.buttonTag}>Filters:</div>
-                        <button 
-                            className={`${styles.button} ${
-                                filter === "All" ? styles.active : ""
-                            }`}
-                            onClick={() => setFilter("All")}
-                        >
-                            All
-                        </button>
-                        <button 
-                            className={`${styles.button} ${
-                                filter === "RSVP" ? styles.active : ""
-                            }`}
-                            onClick={() => setFilter("RSVP")}
-                        >
-                            Going
-                        </button>
-                        <button 
-                            className={`${styles.button} ${
-                                filter === "not RSVP" ? styles.active : ""
-                            }`}
-                            onClick={() => setFilter("not RSVP")}
-                        >
-                            Can RSVP
-                        </button>
+
+                    {/* button filter */}
+                    <div 
+                        className={styles.filterTag}
+                        onClick={() => setFilters(!filters)}
+                    >
+                        Filters {filters ? "▲" : "▼"}
                     </div>
+                    
+                    {/* filters */}
+                    {filters && 
+                        <div className={styles.filters}>
+                            {/* Attendance */}
+                            <div className={styles.buttonTag}>Attendance:</div>
+                            <div className={styles.buttonRow}>
+                                <button 
+                                    className={`${styles.button} ${
+                                        filterEvent === "All" ? styles.active : ""
+                                    }`}
+                                    onClick={() => setFilterEvent("All")}
+                                >
+                                    All
+                                </button>
+                                <button 
+                                    className={`${styles.button} ${
+                                        filterEvent === "RSVP" ? styles.active : ""
+                                    }`}
+                                    onClick={() => setFilterEvent("RSVP")}
+                                >
+                                    Going
+                                </button>
+                                <button 
+                                    className={`${styles.button} ${
+                                        filterEvent === "not RSVP" ? styles.active : ""
+                                    }`}
+                                    onClick={() => setFilterEvent("not RSVP")}
+                                >
+                                    Can RSVP
+                                </button>
+                            </div>
+                            
+                            {/* cost */}
+                            <div className={styles.buttonTag}>Cost:</div>
+                            <div className={styles.buttonRow}>
+                                <button 
+                                    className={`${styles.button} ${
+                                        costFilter === "all" ? styles.active : ""
+                                    }`}
+                                    onClick={() => setCostFilter("all")}
+                                >
+                                    Any
+                                </button>
+                                <button 
+                                    className={`${styles.button} ${
+                                        costFilter === "free" ? styles.active : ""
+                                    }`}
+                                    onClick={() => setCostFilter("free")}
+                                >
+                                    Free
+                                </button>
+                                <button 
+                                    className={`${styles.button} ${
+                                        costFilter === "paid" ? styles.active : ""
+                                    }`}
+                                    onClick={() => setCostFilter("paid")}
+                                >
+                                    Paid
+                                </button>
+                            </div>
+                        </div>
+                    }
+
+
                     <div className={styles.item}>
                         <EventColumn heading="TODAY" events={todayEvents} emptyMessage="No events today!"/>
                     </div>
