@@ -2,7 +2,7 @@
 // Content for the generated part of the seed (see seed.js). Club names are real SSMU clubs;
 // descriptions and events are made up for testing.
 
-// Same shape as the places in seed.js. No coordinates, since the map was dropped.
+// Same shape as the places in seed.js.
 export const morePlaces = {
   bronfman: { name: "Bronfman Building", address: "1001 Sherbrooke St W, Montreal, QC" },
   mcconnellEng: { name: "McConnell Engineering Building", address: "3480 University St, Montreal, QC" },

@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import { api } from "../api/client"
 
 // needed router imports
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import { useGoBack } from "../helper-functions/navigation";
 
 

@@ -219,25 +219,12 @@
   color: #222222;
 }
 
-.personMeta {
-  margin: 0;
-  font-size: 0.88rem;
-  color: #666666;
-  word-break: break-word;
-}
-
 /* Badges */
-.memberBadge,
 .rsvpBadge {
   font-size: 0.74rem;
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 999px;
-}
-
-.memberBadge {
-  background-color: #FDE8EA;
-  color: #ED1B2F;
 }
 
 .rsvpBadge {
@@ -246,53 +233,6 @@
 }
 
 /* Row Actions (overrides global button CSS) */
-.rowActions {
-  flex-shrink: 0;
-}
-
-.checkInBtn,
-.checkedInBtn {
-  width: auto;
-  height: auto;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 16px;
-  border-radius: 7px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.checkInBtn {
-  background-color: #FFFFFF;
-  color: #ED1B2F;
-  border: 1.5px solid #ED1B2F;
-}
-
-.checkInBtn:hover {
-  background-color: #ED1B2F;
-  color: #FFFFFF;
-}
-
-.checkedInBtn {
-  background-color: #E8F5E9;
-  color: #2E7D32;
-  border: 1.5px solid #C8E6C9;
-}
-
-.checkedInBtn:hover {
-  background-color: #DCF0DE;
-}
-
-.notRsvpdLabel {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #999999;
-}
-
 .emptyState {
   padding: 3rem 1.5rem;
   text-align: center;
@@ -305,9 +245,5 @@
   .personRow {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .rowActions {
-    align-self: flex-end;
   }
 }

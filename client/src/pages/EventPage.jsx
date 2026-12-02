@@ -4,7 +4,7 @@
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 
 //helper functions
-import { getFormattedDate, getFormattedTime, formatShortDate } from "../helper-functions/dates"
+import { getFormattedTime, formatShortDate } from "../helper-functions/dates"
 import { useRsvp } from "../helper-functions/rsvp"
 import { useGoBack } from "../helper-functions/navigation"
 

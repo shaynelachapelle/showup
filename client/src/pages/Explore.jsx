@@ -53,7 +53,7 @@ function Explore() {
             </div>
 
 
-            {/* All Clubs section */}
+            {/* All Organizations section */}
             {/* Do not show when filter is on events */}
             {filter !== "events" && <AllClubs />}
 

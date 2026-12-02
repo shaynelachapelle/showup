@@ -21,14 +21,14 @@ const CATEGORIES = [
 ];
 
 export default function AllClubs() {
-    // Save the list of clubs, search text, and selected category
+    // Save the list of organizations, search text, and selected category
     const [clubs, setClubs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [clubSearch, setClubSearch] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All");
 
-    // Runs once when the page loads to get clubs from the backend
+    // Runs once when the page loads to get organizations from the backend
     useEffect(() => {
         async function loadClubs() {
             try {
@@ -58,7 +58,7 @@ export default function AllClubs() {
         loadClubs();
     }, []);
 
-    // Filter the clubs based on the search bar and category dropdown
+    // Filter the organizations based on the search bar and category dropdown
     const filteredClubs = clubs.filter((club) => {
         const matchesCategory = selectedCategory === "All" || club.category === selectedCategory;
         const matchesSearch = club.name.toLowerCase().includes(clubSearch.toLowerCase());
@@ -95,7 +95,7 @@ export default function AllClubs() {
                 </select>
             </div>
 
-            {/* Show loading, error, empty state, or club cards */}
+            {/* Show loading, error, empty state, or organization cards */}
             {loading ? (
                 <p className={styles.emptyClubs}>Loading organizations...</p>
             ) : error ? (

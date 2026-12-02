@@ -21,34 +21,10 @@
     z-index: 1000;
 }
 
-.logo {
-    height: 50px
-}
-
 .desktopLinks {
     display: flex;
     align-items: center;
     gap: 15px;
-}
-
-.postAnEvent {
-    background-color: rgb(207, 0, 0);
-    padding:4px;
-    border-radius: 8px;
-    font-weight: 600;
-
-    margin-right: 2%;
-
-    color: white;
-    text-decoration: none;
-
-    flex-wrap: nowrap;
-    min-width: fit-content;
-}
-
-.postAnEvent:hover {
-    cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .myEvents, .allEvents, .myOrgs{
@@ -68,7 +44,7 @@
     text-decoration: underline;
 }
 
-.myEvents:hover, .allEvents:hover, .myOrgs:hover, .logo:hover {
+.myEvents:hover, .allEvents:hover, .myOrgs:hover {
     cursor: pointer;
     text-decoration: underline;
 }

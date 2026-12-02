@@ -16,37 +16,6 @@
   gap: 1.5rem;
 }
 
-/* Temporary View Switcher Bar */
-.previewBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #FFFFFF;
-  border: 1px dashed #D0D5DD;
-  border-radius: 10px;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.9rem;
-  color: #555555;
-}
-
-.switchViewBtn {
-  width: auto;
-  height: auto;
-  flex: none;
-  padding: 6px 14px;
-  background-color: #F3F4F6;
-  color: #222222;
-  border: 1px solid #D0D5DD;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.switchViewBtn:hover {
-  background-color: #E5E7EB;
-}
-
 /* Header Card */
 .headerCard {
   background-color: #FFFFFF;
@@ -111,13 +80,6 @@
   margin: 0 0 5px 0;
   font-size: 30px;
   font-weight: 700;
-}
-
-.clubMeta {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: rgb(71, 71, 71);
 }
 
 /* Header Action Buttons */

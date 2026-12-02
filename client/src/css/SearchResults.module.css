@@ -19,17 +19,7 @@
     color: #000000;
 }
 
-.link {
-    color: rgb(103, 103, 103);
-    text-decoration: none;
-
-    font-size: 14px;
-    margin-top: 30px;
-
-    display: block;
-}
-
-.link:hover, .moreEvents:hover {
+.moreEvents:hover {
     text-decoration: underline;
 }
 
@@ -45,10 +35,6 @@
     font-weight: 600;
     margin-top: 10px;
     margin-bottom: 10px;
-}
-
-.noEvents {
-    font-size: 18px;
 }
 
 .moreEvents {
@@ -143,110 +129,4 @@
     border: 1px solid #ed1b30;
 
     color: white;
-}
-
-.filterTag {
-    background-color: transparent;
-    border: 1px solid rgb(175, 175, 175);
-    border-radius: 25px;
-
-    width: 80px;
-
-    text-align: center;
-}
-
-.filterTag:hover {
-    cursor: pointer;
-    background-color: rgb(206, 206, 206);
-}
-
-.filterTag:active {
-    background-color: rgb(179, 179, 179);
-}
-
-.filters {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: start;
-
-    padding-bottom: 20px;
-    border: 1px solid rgb(214, 214, 214);
-
-    width: 300px;
-    border-radius: 10px;
-}
-
-.filterButtonRow {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-left: 2%;
-}
-
-.filterButtonTag {
-    font-weight: 600;
-    font-size: 14px;
-    color: rgb(48, 48, 48);
-    margin-top: 10px;
-    margin-left: 2%;
-
-    height: auto;
-}
-
-.filterButton, .filterActive {
-    width: auto;
-    height: 30px;
-    margin-top: 5px;
-
-    padding-left: 10px;
-    padding-right: 10px;
-
-    border-radius: 25px;
-
-    font-weight: 400;
-}
-
-.filterButton {
-    background-color: transparent;
-    border: 1px solid rgb(175, 175, 175);
-
-    color: rgb(37, 37, 37);
-    font-size: 14px;
-    font-weight: 450;
-}
-
-.filterActive {
-    border: 1px solid #ed1b2f;
-    background-color: #ed1b2f;
-    color: white;
-}
-
-.filterButton:hover, .filterActive:hover {
-    border: 1px solid rgb(175, 175, 175);;
-}
-
-.filterButton:active, .filterActive:active {
-    background-color: #ae1323;
-}
-
-.empty {
-    margin-left: 4%;
-    margin-top: 2%;
-}
-
-.divider {
-    border-bottom: 1px solid #e4e4e4;
-    width: 290px;
-}
-
-.categorySelect {
-    padding: 5px 10px;
-    margin-left: 2%;
-    margin-top: 5px;
-    font-size: 14px;
-    border: 1.5px solid #D0D5DD;
-    border-radius: 8px;
-    background-color: #e4e4e4;
-    color: #222222;
 }

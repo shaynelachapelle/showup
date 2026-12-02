@@ -1,26 +1,32 @@
 # Showup!
 
-Campus-wide events platform for McGill clubs and orgs. COMP 307, Fall 2026.
-(The graded submission README is `README.txt`.)
+Campus-wide events platform for McGill student organizations. COMP 307, Fall 2026.
 
 ## Layout
 
 ```
-client/                 React + Vite (JavaScript)
-  index.html            HTML entry
-  vite.config.js        Vite config (React plugin)
-  src/main.jsx          React entry, mounts <App />
-  src/App.jsx           starter page
-  src/assets/           static assets imported by components
-  public/               files served as-is
-server/                 Express (ES modules)
-  src/index.js          app entry, mounts routes, serves client/dist in prod
-  src/db.js             shared MongoDB connection
-  src/calendar.js       builds .ics files and Google Calendar links
-  src/categories.js     category list shared by orgs and events
-  src/seed.js           demo data
-  src/routes/           auth, orgs, events, follows, rsvps, calendar
-  src/middleware/       requireAuth, requireOrgAdmin, errorHandler
+client/                  React + Vite
+  index.html             HTML entry
+  vite.config.js         Vite config, proxies /api in development
+  src/main.jsx           React entry
+  src/App.jsx            routes
+  src/pages/             pages
+  src/components/        shared components
+  src/css/               CSS Modules
+  src/api/client.js      API fetch wrapper
+  src/auth/              login state
+  src/helper-functions/  shared helpers
+  src/assets/            images
+  public/                static files
+server/                  Express
+  src/index.js           app entry, serves the built client
+  src/db.js              MongoDB connection and indexes
+  src/token.js           login cookie and JWT
+  src/calendar.js        .ics files and Google Calendar links
+  src/categories.js      category list
+  src/seed.js            demo data
+  src/routes/            auth, orgs, events, rsvps, calendar
+  src/middleware/        requireAuth, errorHandler
 ```
 
 ## Setup
@@ -99,13 +105,13 @@ To deploy `main`:
 
 ## Features and owners
 
-| #   | Feature                                  | Owner |
-| --- | ---------------------------------------- | ----- |
-| 1   | Auth + landing + route protection        | TBD   |
-| 2   | Orgs: CRUD, admins, follow/unfollow      | TBD   |
-| 3   | Events: CRUD, cancel, RSVP with capacity | TBD   |
-| 4   | My events: feed, list/calendar, .ics     | TBD   |
-| 5   | Explore/search + map API                 | TBD   |
+| #   | Feature                                                        | Owners                                                                 |
+| --- | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1   | Accounts, login and route protection; landing page             | Shayne (auth API, cookies, route guard), Grace (login pages), Rachel (landing) |
+| 2   | Organizations: create, edit, follow/unfollow, admin views      | Adam (API), Rachel (pages)                                             |
+| 3   | Events: create, edit, cancel, delete; RSVP with capacity       | Adam (API), Rachel (Post Event), Grace (event and edit pages), Shayne (RSVP) |
+| 4   | Home and My Events; calendar export (Google Calendar, .ics)    | Grace (pages), Shayne (calendar export)                                |
+| 5   | Explore and search                                             | Grace (pages), Adam (search API)                                       |
 
 ## Database
 
@@ -135,7 +141,6 @@ erDiagram
         string description
         string category
         string logoUrl
-        object links
         ObjectId[] admins FK
         int followerCount
         Date createdAt
@@ -184,12 +189,11 @@ Access: **Public** needs no login, **Student** needs a logged-in user, **Org adm
 | POST   | `/api/auth/login`                                          | Log in (sets the login cookie)                       | Public    |
 | POST   | `/api/auth/logout`                                         | Log out (clears the cookie)                          | Public    |
 | GET    | `/api/auth/me`                                             | The logged-in user                                   | Student   |
-| GET    | `/api/events?limit=` or `?page=&limit=`                    | Upcoming events I haven't RSVP'd to                  | Student   |
+| GET    | `/api/events?limit=`                                       | Upcoming events I haven't RSVP'd to                  | Student   |
 | GET    | `/api/events/category/:category?limit=` or `?page=&limit=` | Upcoming events in one category I haven't RSVP'd to  | Student   |
 | GET    | `/api/events/search?q=&page=&limit=`                       | Search upcoming events by title                      | Student   |
 | GET    | `/api/events/my-rsvps?limit=`                              | My upcoming RSVPs                                    | Student   |
-| GET    | `/api/events/my-events?page=&limit=`                       | My upcoming RSVPs, paginated                         | Student   |
-| GET    | `/api/events/my-orgs?limit=` or `?page=&limit=`            | Events from organizations I follow, plus my RSVPs    | Student   |
+| GET    | `/api/events/my-orgs?limit=`                               | Events from organizations I follow, plus my RSVPs    | Student   |
 | GET    | `/api/events/:id`                                          | One event's details                                  | Student   |
 | POST   | `/api/events/:id/rsvp`                                     | RSVP (checks capacity)                               | Student   |
 | DELETE | `/api/events/:id/rsvp`                                     | Cancel my RSVP                                       | Student   |
@@ -201,9 +205,9 @@ Access: **Public** needs no login, **Student** needs a logged-in user, **Org adm
 | POST   | `/api/events/:id/cancel`                                   | Cancel an event (keeps RSVPs)                        | Org admin |
 | DELETE | `/api/events/:id`                                          | Delete an event with no RSVPs                        | Org admin |
 | GET    | `/api/events/:id/attendees`                                | Names of students going                              | Org admin |
-| GET    | `/api/orgs?limit=` or `?page=&limit=`                      | All organizations, A to Z                            | Student   |
+| GET    | `/api/orgs?page=&limit=`                                   | All organizations, A to Z                            | Student   |
 | GET    | `/api/orgs/search?q=&page=&limit=`                         | Search organizations by name                         | Student   |
-| GET    | `/api/orgs/my-organizations?limit=` or `?page=&limit=`     | Organizations I follow                               | Student   |
+| GET    | `/api/orgs/my-organizations?limit=`                        | Organizations I follow                               | Student   |
 | GET    | `/api/orgs/administered`                                   | Organizations I'm an admin of                        | Student   |
 | GET    | `/api/orgs/:id`                                            | One organization and its upcoming events             | Student   |
 | POST   | `/api/orgs/:id/join`                                       | Follow an organization                               | Student   |

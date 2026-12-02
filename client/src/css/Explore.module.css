@@ -11,17 +11,6 @@
     color: #000000;
 }
 
-.title {
-    padding-left: 2%;
-    margin-top: 20px;
-    margin-bottom: 10px;
-
-    font-size: 30px;
-    font-weight: 600;
-
-    color: #ed1b2f;
-}
-
 .buttonRow {
     display: flex;
     gap: 10px;

@@ -95,7 +95,7 @@ export default function CreateClub() {
           {error && <div className={styles.errorBanner}>{error}</div>}
 
           <form onSubmit={handleSubmit} className={styles.form}>
-            {/* Club Name */}
+            {/* Organization Name */}
             <div className={styles.fieldGroup}>
               <label htmlFor="name" className={styles.label}>
                 Organization Name <span className={styles.required}>*</span>

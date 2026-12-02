@@ -25,7 +25,6 @@ import MyEvents from './pages/MyEvents.jsx';
 import EventPage from './pages/EventPage.jsx';
 import OrganizationPage from './pages/OrganizationPage.jsx';
 import SearchResults from './pages/SearchResults.jsx';
-import JoinClub from './pages/JoinClub.jsx';
 import PostEvent from './pages/PostEvent.jsx';
 import EventAttendees from './pages/EventAttendees.jsx';
 import EditEvent from './pages/EditEvent.jsx'
@@ -58,7 +57,6 @@ function App() {
         <Route path="/myevents" element={<MyEvents />} />
         <Route path="/events/:id" element={<EventPage />} />
         <Route path="/organization/:organizationId" element={<OrganizationPage />} />
-        <Route path="/joinclub" element={<JoinClub/>} />
         <Route path="/createclub" element={<CreateClub />} />
         <Route path="/organization/:organizationId/postevent" element={<PostEvent />} />
         <Route path="/events/:id/eventattendees" element={<EventAttendees />} />

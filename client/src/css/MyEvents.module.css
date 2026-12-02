@@ -122,16 +122,6 @@
     background-color: #ae1323;
 }
 
-.empty {
-    margin-left: 4%;
-    margin-top: 2%;
-}
-
-.divider {
-    border-bottom: 1px solid #e4e4e4;
-    width: 290px;
-}
-
 @media (min-width: 800px) {
     .eventContainer {
         width: 63%;

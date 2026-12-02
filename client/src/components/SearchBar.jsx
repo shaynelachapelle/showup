@@ -1,4 +1,4 @@
-// Athor: Grace Yuzwin
+// Author: Grace Yuzwin
 
 // react routing and state
 import { useState } from "react";
