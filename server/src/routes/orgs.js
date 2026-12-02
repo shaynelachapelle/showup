@@ -6,8 +6,8 @@ import { CATEGORIES } from '../categories.js';
 
 const router = Router();
 
-// GET /api/orgs
-// Retrieve organizations with optional limits and pagination.
+// GET /api/orgs?page=1&limit=20
+// Retrieve organizations alphabetically, one page at a time.
 router.get('/', async (req, res, next) => {
   try {
     const { page, limit } = req.query;
@@ -33,16 +33,6 @@ router.get('/', async (req, res, next) => {
         image: org.logoUrl ?? '',
         category: org.category
       }));
-
-    if (page === undefined) {
-      const organizations = await collection
-        .find({})
-        .sort({ name: 1, _id: 1 })
-        .limit(limitNumber)
-        .toArray();
-
-      return res.json(formatOrganizations(organizations));
-    }
 
     const total = await collection.countDocuments({});
 
@@ -133,21 +123,16 @@ router.get('/administered', async (req, res, next) => {
   }
 });
 
- // GET /api/orgs/my-organizations
+ // GET /api/orgs/my-organizations?limit=20
 router.get('/my-organizations', async (req, res, next) => {
   try {
-    const page = req.query.page;
-    const limit = req.query.limit;
+    const { limit } = req.query;
 
-    const pageNumber = page === undefined ? 1 : Number(page);
     const limitNumber = limit === undefined ? 20 : Number(limit);
 
-    if (
-      !Number.isSafeInteger(pageNumber) || pageNumber < 1 ||
-      !Number.isSafeInteger(limitNumber) || limitNumber < 1 || limitNumber > 100
-    ) {
+    if (!Number.isSafeInteger(limitNumber) || limitNumber < 1 || limitNumber > 100) {
       return res.status(400).json({
-        error: 'Page must be a positive integer and limit must be between 1 and 100.'
+        error: 'Limit must be between 1 and 100.'
       });
     }
 
@@ -171,30 +156,13 @@ router.get('/my-organizations', async (req, res, next) => {
         category: org.category
       }));
 
-    if (page === undefined) {
-      const organizations = await collection
-        .find(filter)
-        .sort({ name: 1, _id: 1 })
-        .limit(limitNumber)
-        .toArray();
-
-      return res.json(formatOrganizations(organizations));
-    }
-
-    const total = await collection.countDocuments(filter);
-
     const organizations = await collection
       .find(filter)
       .sort({ name: 1, _id: 1 })
-      .skip((pageNumber - 1) * limitNumber)
       .limit(limitNumber)
       .toArray();
 
-    res.json({
-      organizations: formatOrganizations(organizations),
-      currentPage: pageNumber,
-      totalPages: Math.ceil(total / limitNumber)
-    });
+    res.json(formatOrganizations(organizations));
   } catch (error) {
     next(error);
   }

@@ -47,20 +47,17 @@ async function formatEvents(events, userId) {
   }));
 }
 
-// GET /api/events
+// GET /api/events?limit=20
+// Retrieve upcoming events the logged-in student hasn't RSVP'd to.
 router.get('/', async (req, res, next) => {
   try {
-    const { page, limit } = req.query;
+    const { limit } = req.query;
 
-    const pageNumber = page === undefined ? 1 : Number(page);
     const limitNumber = limit === undefined ? 20 : Number(limit);
 
-    if (
-      !Number.isSafeInteger(pageNumber) || pageNumber < 1 ||
-      !Number.isSafeInteger(limitNumber) || limitNumber < 1 || limitNumber > 100
-    ) {
+    if (!Number.isSafeInteger(limitNumber) || limitNumber < 1 || limitNumber > 100) {
       return res.status(400).json({
-        error: 'Page must be a positive integer and limit must be between 1 and 100.'
+        error: 'Limit must be between 1 and 100.'
       });
     }
 
@@ -80,31 +77,13 @@ router.get('/', async (req, res, next) => {
       status: 'active'
     };
 
-    // Limited events: return a plain array.
-    if (page === undefined) {
-      const events = await collection
-        .find(filter)
-        .sort({ start: 1, _id: 1 })
-        .limit(limitNumber)
-        .toArray();
-
-      return res.json(await formatEvents(events, req.user.id));
-    }
-
-    // Paginated events: return an object with pagination metadata.
-    const total = await collection.countDocuments(filter);
     const events = await collection
       .find(filter)
       .sort({ start: 1, _id: 1 })
-      .skip((pageNumber - 1) * limitNumber)
       .limit(limitNumber)
       .toArray();
 
-    res.json({
-      events: await formatEvents(events, req.user.id),
-      currentPage: pageNumber,
-      totalPages: Math.ceil(total / limitNumber)
-    });
+    res.json(await formatEvents(events, req.user.id));
   } catch (error) {
     next(error);
   }
@@ -274,73 +253,17 @@ router.get('/my-rsvps', async (req, res, next) => {
   }
 });
 
-
- // GET /api/events/my-events?page=1&limit=20
-// Retrieve the logged-in student's RSVP'd events with pagination.
-router.get('/my-events', async (req, res, next) => {
-  try {
-    const pageNumber = Number(req.query.page ?? 1);
-    const limitNumber = Number(req.query.limit ?? 20);
-
-    if (
-      !Number.isSafeInteger(pageNumber) || pageNumber < 1 ||
-      !Number.isSafeInteger(limitNumber) || limitNumber < 1 || limitNumber > 100
-    ) {
-      return res.status(400).json({
-        error: 'Page must be a positive integer and limit must be between 1 and 100.'
-      });
-    }
-
-    const userId = new ObjectId(req.user.id);
-
-    // Find events the student has RSVP'd to.
-    const rsvps = await db.collection('rsvps')
-      .find({ userId })
-      .toArray();
-
-    const eventIds = rsvps.map(rsvp => rsvp.eventId);
-
-    const collection = db.collection('events');
-    const filter = {
-      _id: { $in: eventIds },
-      start: { $gt: new Date() },
-    };
-
-    const total = await collection.countDocuments(filter);
-
-    // Retrieve the requested page of events.
-    const events = await collection
-      .find(filter)
-      .sort({ start: 1, _id: 1 })
-      .skip((pageNumber - 1) * limitNumber)
-      .limit(limitNumber)
-      .toArray();
-
-    res.json({
-      events: await formatEvents(events, req.user.id),
-      currentPage: pageNumber,
-      totalPages: Math.ceil(total / limitNumber)
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
-// GET /api/events/my-orgs
+// GET /api/events/my-orgs?limit=20
 // Retrieve upcoming events from followed organizations or events the student has RSVP'd to.
 router.get('/my-orgs', async (req, res, next) => {
   try {
-    const { page, limit } = req.query;
+    const { limit } = req.query;
 
-    const pageNumber = page === undefined ? 1 : Number(page);
     const limitNumber = limit === undefined ? 20 : Number(limit);
 
-    if (
-      !Number.isSafeInteger(pageNumber) || pageNumber < 1 ||
-      !Number.isSafeInteger(limitNumber) || limitNumber < 1 || limitNumber > 100
-    ) {
+    if (!Number.isSafeInteger(limitNumber) || limitNumber < 1 || limitNumber > 100) {
       return res.status(400).json({
-        error: 'Page must be a positive integer and limit must be between 1 and 100.'
+        error: 'Limit must be between 1 and 100.'
       });
     }
 
@@ -369,32 +292,13 @@ router.get('/my-orgs', async (req, res, next) => {
       start: { $gt: new Date() },
     };
 
-    // Limited events: return a plain array.
-    if (page === undefined) {
-      const events = await collection
-        .find(filter)
-        .sort({ start: 1, _id: 1 })
-        .limit(limitNumber)
-        .toArray();
-
-      return res.json(await formatEvents(events, req.user.id));
-    }
-
-    // Paginated events: return an object with pagination metadata.
-    const total = await collection.countDocuments(filter);
-
     const events = await collection
       .find(filter)
       .sort({ start: 1, _id: 1 })
-      .skip((pageNumber - 1) * limitNumber)
       .limit(limitNumber)
       .toArray();
 
-    res.json({
-      events: await formatEvents(events, req.user.id),
-      currentPage: pageNumber,
-      totalPages: Math.ceil(total / limitNumber)
-    });
+    res.json(await formatEvents(events, req.user.id));
   } catch (error) {
     next(error);
   }

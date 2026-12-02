@@ -189,12 +189,11 @@ Access: **Public** needs no login, **Student** needs a logged-in user, **Org adm
 | POST   | `/api/auth/login`                                          | Log in (sets the login cookie)                       | Public    |
 | POST   | `/api/auth/logout`                                         | Log out (clears the cookie)                          | Public    |
 | GET    | `/api/auth/me`                                             | The logged-in user                                   | Student   |
-| GET    | `/api/events?limit=` or `?page=&limit=`                    | Upcoming events I haven't RSVP'd to                  | Student   |
+| GET    | `/api/events?limit=`                                       | Upcoming events I haven't RSVP'd to                  | Student   |
 | GET    | `/api/events/category/:category?limit=` or `?page=&limit=` | Upcoming events in one category I haven't RSVP'd to  | Student   |
 | GET    | `/api/events/search?q=&page=&limit=`                       | Search upcoming events by title                      | Student   |
 | GET    | `/api/events/my-rsvps?limit=`                              | My upcoming RSVPs                                    | Student   |
-| GET    | `/api/events/my-events?page=&limit=`                       | My upcoming RSVPs, paginated                         | Student   |
-| GET    | `/api/events/my-orgs?limit=` or `?page=&limit=`            | Events from organizations I follow, plus my RSVPs    | Student   |
+| GET    | `/api/events/my-orgs?limit=`                               | Events from organizations I follow, plus my RSVPs    | Student   |
 | GET    | `/api/events/:id`                                          | One event's details                                  | Student   |
 | POST   | `/api/events/:id/rsvp`                                     | RSVP (checks capacity)                               | Student   |
 | DELETE | `/api/events/:id/rsvp`                                     | Cancel my RSVP                                       | Student   |
@@ -206,9 +205,9 @@ Access: **Public** needs no login, **Student** needs a logged-in user, **Org adm
 | POST   | `/api/events/:id/cancel`                                   | Cancel an event (keeps RSVPs)                        | Org admin |
 | DELETE | `/api/events/:id`                                          | Delete an event with no RSVPs                        | Org admin |
 | GET    | `/api/events/:id/attendees`                                | Names of students going                              | Org admin |
-| GET    | `/api/orgs?limit=` or `?page=&limit=`                      | All organizations, A to Z                            | Student   |
+| GET    | `/api/orgs?page=&limit=`                                   | All organizations, A to Z                            | Student   |
 | GET    | `/api/orgs/search?q=&page=&limit=`                         | Search organizations by name                         | Student   |
-| GET    | `/api/orgs/my-organizations?limit=` or `?page=&limit=`     | Organizations I follow                               | Student   |
+| GET    | `/api/orgs/my-organizations?limit=`                        | Organizations I follow                               | Student   |
 | GET    | `/api/orgs/administered`                                   | Organizations I'm an admin of                        | Student   |
 | GET    | `/api/orgs/:id`                                            | One organization and its upcoming events             | Student   |
 | POST   | `/api/orgs/:id/join`                                       | Follow an organization                               | Student   |
