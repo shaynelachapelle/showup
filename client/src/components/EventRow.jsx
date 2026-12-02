@@ -8,7 +8,6 @@ import styles from "../css/EventRow.module.css"
 
 // components
 import EventCard from "./EventCard"
-import SeeMoreCard from "./SeeMoreCard";
 
 function EventRow({ title, events, linkTo, emptyMessage, moreMessage }) {
     

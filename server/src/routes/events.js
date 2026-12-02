@@ -5,9 +5,6 @@ import { ObjectId } from 'mongodb';
 
 const router = Router();
 
-const notImplemented = (req, res) =>
-  res.status(501).json({ error: 'Not implemented' });
-
 // Convert MongoDB event documents into the API contract format.
 async function formatEvents(events, userId) {
   const orgIds = [...new Set(events.map(event => String(event.orgId)))];

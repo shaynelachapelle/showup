@@ -20,7 +20,7 @@ server/                 Express (ES modules)
   src/categories.js     category list shared by orgs and events
   src/seed.js           demo data
   src/routes/           auth, orgs, events, follows, rsvps, calendar
-  src/middleware/       requireAuth, requireOrgAdmin, errorHandler
+  src/middleware/       requireAuth, errorHandler
 ```
 
 ## Setup

@@ -5,7 +5,6 @@ import { ObjectId } from 'mongodb';
 import { CATEGORIES } from '../categories.js';
 
 const router = Router();
-const notImplemented = (req, res) => res.status(501).json({ error: 'Not implemented' });
 
 // GET /api/orgs
 // Retrieve organizations with optional limits and pagination.
@@ -578,8 +577,5 @@ router.patch('/:orgId', async (req, res, next) => {
     next(error);
   }
 });
-
-router.post('/:orgId/admins', notImplemented);
-router.delete('/:orgId/admins/:userId', notImplemented);
 
 export default router;
