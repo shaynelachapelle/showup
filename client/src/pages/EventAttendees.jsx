@@ -65,9 +65,6 @@ export default function EventAttendees() {
       .toUpperCase();
   }
 
-  // TODO: Restore check-in controls and filters if backend
-  // support for persistent check-in status is implemented.
-
   return (
     <div className={styles.pageContainer}>
       <div className={styles.pageWrapper}>

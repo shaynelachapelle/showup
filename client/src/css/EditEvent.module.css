@@ -8,37 +8,6 @@
   margin: 0 auto;
 }
 
-/* Header */
-.pageHeader {
-  margin-bottom: 2rem;
-}
-
-.pageTitle {
-  font-size: 2.6rem;
-  font-weight: 900;
-  color: #222222;
-  margin: 0 0 0.4rem 0;
-  letter-spacing: -1px;
-}
-
-.highlight {
-  color: #ED1B2F;
-}
-
-.pageSubtitle {
-  font-size: 1.05rem;
-  color: #666666;
-  margin: 0;
-}
-
-/* Two-Column Grid */
-.layoutGrid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 2rem;
-  align-items: start;
-}
-
 /* Form Card */
 .formCard {
   background-color: #FFFFFF;
@@ -132,42 +101,6 @@
 
 .noSelect:hover {
   cursor:not-allowed;
-}
-
-/* Category Pills */
-.pillGroup {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.categoryPill {
-  width: auto;
-  height: auto;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 14px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #555555;
-  background-color: #F3F4F6;
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.categoryPill:hover {
-  background-color: #EAECEF;
-  color: #222222;
-}
-
-.categoryPillActive {
-  background-color: #FDE8EA;
-  color: #ED1B2F;
-  border-color: #ED1B2F;
 }
 
 /* Form Action Buttons */

@@ -121,10 +121,3 @@
 .contactLink:hover {
   text-decoration: underline;
 }
-
-.hoursTag {
-  margin-top: 0.25rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #444444;
-}
