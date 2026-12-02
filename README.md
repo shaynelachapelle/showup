@@ -141,7 +141,6 @@ erDiagram
         string description
         string category
         string logoUrl
-        object links
         ObjectId[] admins FK
         int followerCount
         Date createdAt

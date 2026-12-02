@@ -488,7 +488,6 @@ router.post('/', async (req, res, next) => {
       description: description.trim(),
       logoUrl: image?.trim() || null,
       category,
-      links: {},
       admins: [userId],
       followerCount: 0,
       createdAt: new Date()

@@ -41,7 +41,6 @@ const orgs = {
     category: "Athletics and Recreation",
     description:
       "A beginner-friendly climbing community with weekly sessions, trips and a competition team.",
-    links: { instagram: "https://www.instagram.com/mcgillclimbing/" },
     admins: ["demo"],
   },
   outdoors: {
@@ -49,10 +48,6 @@ const orgs = {
     category: "Athletics and Recreation",
     description:
       "Hiking, camping and outdoor trips for every experience level, running since 1936.",
-    links: {
-      website: "https://mcgilloutdoorsclub.ca/",
-      instagram: "https://www.instagram.com/mcgilloutdoorsclub/",
-    },
     admins: ["alex"],
   },
   mealcare: {
@@ -60,10 +55,6 @@ const orgs = {
     category: "Charity and Environment",
     description:
       "Volunteers who rescue surplus campus food and deliver it to local food banks.",
-    links: {
-      website: "https://mealcare.org/",
-      instagram: "https://www.instagram.com/mealcare_mcgill/",
-    },
     admins: ["priya"],
   },
   forests: {
@@ -71,10 +62,6 @@ const orgs = {
     category: "Charity and Environment",
     description:
       "Planting small, dense native forests around Montreal using the Miyawaki method.",
-    links: {
-      website: "https://linktr.ee/littleforestsmcg",
-      instagram: "https://www.instagram.com/littleforestsmcgill/",
-    },
     admins: ["priya"],
   },
   players: {
@@ -82,10 +69,6 @@ const orgs = {
     category: "Fine Arts, Dance and Performance",
     description:
       "A student-run theatre company putting on affordable productions every semester.",
-    links: {
-      website: "https://www.playerstheatre.ca/",
-      instagram: "https://www.instagram.com/playerstheatremcgill/",
-    },
     admins: ["marc"],
   },
   comedy: {
@@ -93,7 +76,6 @@ const orgs = {
     category: "Fine Arts, Dance and Performance",
     description:
       "Stand-up and improv workshops, plus a live comedy show every month.",
-    links: { instagram: "https://instagram.com/mcgillcomedy" },
     admins: ["marc"],
   },
   lotus: {
@@ -101,7 +83,6 @@ const orgs = {
     category: "Health and Wellness",
     description:
       "Free and low-cost fitness classes and mental-health workshops for students.",
-    links: { instagram: "https://instagram.com/lotusinitiative.mcgill" },
     admins: ["jordan"],
   },
   meditation: {
@@ -109,68 +90,47 @@ const orgs = {
     category: "Health and Wellness",
     description:
       "Guided sessions and discussions on the practice and theory of meditation.",
-    links: {
-      instagram: "https://www.instagram.com/the_mcgill_meditation_club/",
-    },
     admins: ["demo"],
   },
 };
 
-// Coordinates are approximate, for the event map.
+// Event locations: the name shows on event pages, and the address is added in calendar exports.
 const places = {
   universityCentre: {
     name: "University Centre (SSMU Building)",
     address: "3480 McTavish St, Montreal, QC",
-    lat: 45.5034,
-    lng: -73.5785,
   },
   playersTheatre: {
     name: "Players' Theatre, University Centre",
     address: "3480 McTavish St, Montreal, QC",
-    lat: 45.5034,
-    lng: -73.5785,
   },
   gerts: {
     name: "Gerts Bar, University Centre",
     address: "3480 McTavish St, Montreal, QC",
-    lat: 45.5034,
-    lng: -73.5785,
   },
   leacock: {
     name: "Leacock Building",
     address: "855 Sherbrooke St W, Montreal, QC",
-    lat: 45.5043,
-    lng: -73.5757,
   },
   trottier: {
     name: "Trottier Building",
     address: "3630 University St, Montreal, QC",
-    lat: 45.507,
-    lng: -73.5786,
   },
   sportsCentre: {
     name: "McGill Sports Centre",
     address: "475 Pine Ave W, Montreal, QC",
-    lat: 45.5093,
-    lng: -73.5793,
   },
   roddickGates: {
     name: "Roddick Gates",
     address: "845 Sherbrooke St W, Montreal, QC",
-    lat: 45.5045,
-    lng: -73.575,
   },
   mountRoyal: {
     name: "Mount Royal Chalet",
     address: "1196 Voie Camillien-Houde, Montreal, QC",
-    lat: 45.5034,
-    lng: -73.5873,
   },
   allezUp: {
     name: "Allez-Up Climbing Gym",
     address: "1555 Rue Saint-Patrick, Montreal, QC",
-    lat: 45.4855,
-    lng: -73.5625,
   },
 };
 
@@ -518,7 +478,7 @@ function addGeneratedData() {
   }
 
   Object.entries(moreClubs).forEach(([key, { events: _, ...club }], i) => {
-    orgs[key] = { ...club, links: {}, admins: [students[i]] };
+    orgs[key] = { ...club, admins: [students[i]] };
   });
   orgs.boardGames.admins.push("demo"); // demo runs 3 clubs, for testing admin pages
   const clubs = Object.keys(orgs);
@@ -704,7 +664,6 @@ async function seed() {
       description: o.description,
       logoUrl: o.logo ?? null,
       category: o.category,
-      links: o.links,
       admins: o.admins.map((u) => ids.users[u]),
       followerCount: followerCount[key] ?? 0,
       createdAt: now,

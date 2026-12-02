@@ -522,9 +522,7 @@ router.post('/', async (req, res, next) => {
       end,
       location: {
         name: location.trim(),
-        address: '',
-        lat: null,
-        lng: null
+        address: ''
       },
       capacity,
       goingCount: 0,
@@ -709,7 +707,7 @@ router.patch('/:eventId', async (req, res, next) => {
       }
       const name = changes.location.trim();
       if (name !== event.location?.name) {
-        updates.location = { name, address: '', lat: null, lng: null };
+        updates.location = { name, address: '' };
       }
     }
 
