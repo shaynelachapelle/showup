@@ -327,7 +327,7 @@ router.get('/my-events', async (req, res, next) => {
 });
 
 // GET /api/events/my-orgs
-// Retrieve upcoming events from followed clubs or events the student has RSVP'd to.
+// Retrieve upcoming events from followed organizations or events the student has RSVP'd to.
 router.get('/my-orgs', async (req, res, next) => {
   try {
     const { page, limit } = req.query;
@@ -453,7 +453,7 @@ router.get('/:eventId', async (req, res, next) => {
 });
 
 // POST /api/events
-// Create a new event for a club administered by the logged-in user.
+// Create a new event for an organization administered by the logged-in user.
 router.post('/', async (req, res, next) => {
   try {
     const {
@@ -487,7 +487,7 @@ router.post('/', async (req, res, next) => {
       });
     }
 
-    // Find the selected club.
+    // Find the selected organization.
     const userId = new ObjectId(req.user.id);
 
     const organization = await db.collection('orgs').findOne({
@@ -500,7 +500,7 @@ router.post('/', async (req, res, next) => {
       });
     }
 
-    // Verify that the logged-in user administers the selected club.
+    // Verify that the logged-in user administers the selected organization.
     if (!organization.admins.some(id => id.equals(userId))) {
       return res.status(403).json({
         error: 'Only administrators of this organization can create events for it.'
@@ -569,7 +569,7 @@ router.get('/:eventId/attendees', async (req, res, next) => {
       });
     }
 
-    // Only administrators of this event's club can view attendees.
+    // Only administrators of this event's organization can view attendees.
     const userId = new ObjectId(req.user.id);
 
     const organization = await db.collection('orgs').findOne({
@@ -605,7 +605,7 @@ router.get('/:eventId/attendees', async (req, res, next) => {
 
 
 // PATCH /api/events/:eventId
-// Allow a club administrator to update an existing event.
+// Allow an organization administrator to update an existing event.
 router.patch('/:eventId', async (req, res, next) => {
   try {
     const { eventId } = req.params;
@@ -623,7 +623,7 @@ router.patch('/:eventId', async (req, res, next) => {
       return res.status(404).json({ error: 'Event not found.' });
     }
 
-    // Only administrators of this event's club can edit it.
+    // Only administrators of this event's organization can edit it.
     const userId = new ObjectId(req.user.id);
 
     const organization = await db.collection('orgs').findOne({
@@ -756,7 +756,7 @@ router.patch('/:eventId', async (req, res, next) => {
 
 
 // POST /api/events/:eventId/cancel
-// Allow a club administrator to cancel an existing event.
+// Allow an organization administrator to cancel an existing event.
 router.post('/:eventId/cancel', async (req, res, next) => {
   try {
     const { eventId } = req.params;
@@ -779,7 +779,7 @@ router.post('/:eventId/cancel', async (req, res, next) => {
       });
     }
 
-    // Only administrators of this event's club can cancel it.
+    // Only administrators of this event's organization can cancel it.
     const userId = new ObjectId(req.user.id);
 
     const organization = await db.collection('orgs').findOne({
@@ -814,7 +814,7 @@ router.post('/:eventId/cancel', async (req, res, next) => {
 
 
 // DELETE /api/events/:eventId
-// Allow a club administrator to permanently delete an event.
+// Allow an organization administrator to permanently delete an event.
 router.delete('/:eventId', async (req, res, next) => {
   try {
     const { eventId } = req.params;

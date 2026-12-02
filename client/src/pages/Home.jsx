@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
 import { api } from "../api/client";
 
 function Home() {
-    // use state for the events and followed clubs
+    // use state for the events and followed organizations
     const [rsvpedEvents, setRsvpedEvents] = useState([]);
     const [moreEvents, setMoreEvents] = useState([]);
     const [followedClubs, setFollowedClubs] = useState([]);
@@ -78,7 +78,7 @@ function Home() {
                 moreMessage="Find more events!"
             />
 
-            {/* ADDED: The third row: Your Clubs */}
+            {/* The third row: followed organizations */}
             <section className={styles.clubRow}>
                 <div className={styles.title}>Followed Organizations</div>
                 {followedClubs.length === 0 ? (

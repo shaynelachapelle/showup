@@ -113,7 +113,7 @@ router.get('/search', async (req, res, next) => {
 
 
 // GET /api/orgs/administered
-// Retrieve clubs administered by the logged-in user.
+// Retrieve organizations administered by the logged-in user.
 router.get('/administered', async (req, res, next) => {
   try {
     const userId = new ObjectId(req.user.id);
@@ -308,7 +308,7 @@ router.get('/:id/members', async (req, res, next) => {
       });
     }
 
-    // Only administrators of this organization can view members.
+    // Only administrators of this organization can view followers.
     const userId = new ObjectId(req.user.id);
 
     const isAdmin = organization.admins?.some(
@@ -398,7 +398,7 @@ router.post('/:id/join', async (req, res, next) => {
 });
 
 // DELETE /api/orgs/:id/join
-// Unfollow a club.
+// Unfollow an organization.
 router.delete('/:id/join', async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -441,7 +441,7 @@ router.delete('/:id/join', async (req, res, next) => {
 });
 
 // POST /api/orgs
-// Create a club and assign the logged-in user as its administrator.
+// Create an organization and assign the logged-in user as its administrator.
 router.post('/', async (req, res, next) => {
   try {
     const { name, description, category, image } = req.body ?? {};
@@ -512,7 +512,7 @@ router.post('/', async (req, res, next) => {
 });
 
 // PATCH /api/orgs/:orgId
-// Allow club administrators to edit their organization's information.
+// Allow organization administrators to edit their organization's information.
 router.patch('/:orgId', async (req, res, next) => {
   try {
     const { orgId } = req.params;

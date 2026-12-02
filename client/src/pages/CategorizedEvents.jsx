@@ -73,7 +73,7 @@ function CategorizedEvents() {
     }, [formatted, page]);
     
 
-    // if the category is not valid, send back to allevents page
+    // if the category is not valid, send back to the Explore page
     if (!validCategories.includes(formatted)) {
         return <Navigate to="/explore" replace/>
     }

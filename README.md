@@ -1,26 +1,32 @@
 # Showup!
 
-Campus-wide events platform for McGill clubs and orgs. COMP 307, Fall 2026.
-(The graded submission README is `README.txt`.)
+Campus-wide events platform for McGill student organizations. COMP 307, Fall 2026.
 
 ## Layout
 
 ```
-client/                 React + Vite (JavaScript)
-  index.html            HTML entry
-  vite.config.js        Vite config (React plugin)
-  src/main.jsx          React entry, mounts <App />
-  src/App.jsx           starter page
-  src/assets/           static assets imported by components
-  public/               files served as-is
-server/                 Express (ES modules)
-  src/index.js          app entry, mounts routes, serves client/dist in prod
-  src/db.js             shared MongoDB connection
-  src/calendar.js       builds .ics files and Google Calendar links
-  src/categories.js     category list shared by orgs and events
-  src/seed.js           demo data
-  src/routes/           auth, orgs, events, follows, rsvps, calendar
-  src/middleware/       requireAuth, errorHandler
+client/                  React + Vite
+  index.html             HTML entry
+  vite.config.js         Vite config, proxies /api in development
+  src/main.jsx           React entry
+  src/App.jsx            routes
+  src/pages/             pages
+  src/components/        shared components
+  src/css/               CSS Modules
+  src/api/client.js      API fetch wrapper
+  src/auth/              login state
+  src/helper-functions/  shared helpers
+  src/assets/            images
+  public/                static files
+server/                  Express
+  src/index.js           app entry, serves the built client
+  src/db.js              MongoDB connection and indexes
+  src/token.js           login cookie and JWT
+  src/calendar.js        .ics files and Google Calendar links
+  src/categories.js      category list
+  src/seed.js            demo data
+  src/routes/            auth, orgs, events, rsvps, calendar
+  src/middleware/        requireAuth, errorHandler
 ```
 
 ## Setup
@@ -99,13 +105,14 @@ To deploy `main`:
 
 ## Features and owners
 
-| #   | Feature                                  | Owner |
-| --- | ---------------------------------------- | ----- |
-| 1   | Auth + landing + route protection        | TBD   |
-| 2   | Orgs: CRUD, admins, follow/unfollow      | TBD   |
-| 3   | Events: CRUD, cancel, RSVP with capacity | TBD   |
-| 4   | My events: feed, list/calendar, .ics     | TBD   |
-| 5   | Explore/search + map API                 | TBD   |
+| #   | Feature                                                        | Owners                                                                 |
+| --- | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1   | Accounts, login and route protection; landing page             | Shayne (auth API, cookies, route guard), Grace (login pages), Rachel (landing) |
+| 2   | Organizations: create, edit, follow/unfollow, admin views      | Adam (API), Rachel (pages)                                             |
+| 3   | Events: create, edit, cancel, delete; RSVP with capacity       | Adam (API), Rachel (Post Event), Grace (event and edit pages), Shayne (RSVP) |
+| 4   | Home and My Events; calendar export (Google Calendar, .ics)    | Grace (pages), Shayne (calendar export)                                |
+| 5   | Explore and search                                             | Grace (pages), Adam (search API)                                       |
+| 6   | Demo data, deployment, navigation                              | Shayne                                                                 |
 
 ## Database
 

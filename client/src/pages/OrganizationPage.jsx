@@ -21,7 +21,7 @@ export default function OrganizationPage() {
   const [actionError, setActionError] = useState("");
   const [updatingFollow, setUpdatingFollow] = useState(false);
 
-  // Organization members and member list visibility
+  // Organization followers and follower list visibility
   const [members, setMembers] = useState([]);
   const [showMembers, setShowMembers] = useState(false);
   const [loadingMembers, setLoadingMembers] = useState(false);
@@ -50,7 +50,7 @@ export default function OrganizationPage() {
       setIsOwner(false);
       setClub(null);
 
-      // Reset the member list when navigating to another organization
+      // Reset the follower list when navigating to another organization
       setMembers([]);
       setShowMembers(false);
       setLoadingMembers(false);
@@ -119,11 +119,11 @@ export default function OrganizationPage() {
     }
   }
 
-  // Fetch and display organization members for administrators
+  // Fetch and display organization followers for administrators
   async function handleViewMembers() {
     if (!isOwner || loadingMembers) return;
 
-    // Hide the member list if it is already visible
+    // Hide the follower list if it is already visible
     if (showMembers) {
       setShowMembers(false);
       return;
@@ -218,7 +218,7 @@ export default function OrganizationPage() {
   return (
     <div className={styles.pageContainer}>
       <div className={styles.contentWrapper}>
-        {/* Club Header Card */}
+        {/* Organization Header Card */}
         <header className={styles.headerCard}>
           <div className={styles.clubIdentity}>
             <div className={styles.clubAvatar}>
@@ -261,7 +261,7 @@ export default function OrganizationPage() {
               </Link>
             )}
 
-            {/* Only organization administrators can edit club information */}
+            {/* Only organization administrators can edit organization information */}
             {isOwner && (
               <button
                 type="button"
