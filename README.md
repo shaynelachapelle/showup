@@ -112,7 +112,6 @@ To deploy `main`:
 | 3   | Events: create, edit, cancel, delete; RSVP with capacity       | Adam (API), Rachel (Post Event), Grace (event and edit pages), Shayne (RSVP) |
 | 4   | Home and My Events; calendar export (Google Calendar, .ics)    | Grace (pages), Shayne (calendar export)                                |
 | 5   | Explore and search                                             | Grace (pages), Adam (search API)                                       |
-| 6   | Demo data, deployment, navigation                              | Shayne                                                                 |
 
 ## Database
 
